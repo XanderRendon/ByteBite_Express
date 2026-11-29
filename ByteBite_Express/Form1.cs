@@ -3,20 +3,21 @@ namespace ByteBite_Express
     public partial class Form1 : Form
     {
         private readonly TouchTriggerButton[] categoryButtons;
-        private readonly LeftTabScript leftTabScript = new LeftTabScript();
-        private readonly MiddleTabScript middleTabScript = new MiddleTabScript();
+        private readonly LeftTabClientScript leftTabClientScript = new LeftTabClientScript();
+        private readonly MiddleTabClientScript middleTabScript = new MiddleTabClientScript();
         public Form1()
         {
             InitializeComponent();
             categoryButtons = new[] { categoryBtn1, categoryBtn2, categoryBtn3, categoryBtn4, categoryBtn5, categoryBtn6 };
-            leftTabScript.Run(categoryButtons);
+            leftTabClientScript.Run(categoryButtons);
             middleTabScript.Run(MenuGrid, CategoryDisplayLabel, categoryButtons);
-            AppState.SelectedValueChanged += AppState.ClearSelectedItem;
+            AppState.SelectedCategoryChanged += AppState.ClearSelectedItem;
         }
 
-        private void categoryBtn1_Click(object sender, EventArgs e)
+        private void SwitchWindow_Click(object sender, EventArgs e)
         {
-
+            Form2 f2 = new Form2();
+            f2.Show();
         }
     }
 }

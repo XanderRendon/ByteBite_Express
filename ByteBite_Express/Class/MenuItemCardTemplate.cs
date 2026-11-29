@@ -62,7 +62,6 @@ public class MenuItemCard : Panel {
         table.Controls.Add(priceLabel);
         Controls.Add(table);
 
-        // Clicking either the card or its child controls triggers [categoryId, itemId]
         void OnClick(object? s, EventArgs e) => ItemSelected?.Invoke(CategoryId, ItemId);
         Click += OnClick;
         table.Click += OnClick;

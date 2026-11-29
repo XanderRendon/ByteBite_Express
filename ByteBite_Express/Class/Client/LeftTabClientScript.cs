@@ -2,12 +2,12 @@
 using System.Drawing;
 using System.Windows.Forms;
 
-public class LeftTabScript
+public class LeftTabClientScript
 {
     private TouchTriggerButton[] categoryButtons = Array.Empty<TouchTriggerButton>();
     public void Run(TouchTriggerButton[] buttons) {
         categoryButtons = buttons;
-        AppState.SelectedValueChanged += SetSelectedButtonGroup;
+        AppState.SelectedCategoryChanged += SetSelectedButtonGroup;
         for (int i = 0; i < categoryButtons.Length; i++) {
             int categoryId = i + 1;
             categoryButtons[i].Click += (sender, e) => CategoryBtn_Click(categoryId);

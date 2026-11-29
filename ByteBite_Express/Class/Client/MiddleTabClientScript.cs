@@ -2,7 +2,7 @@
 using System.Diagnostics;
 using System.Windows.Forms;
 
-public class MiddleTabScript {
+public class MiddleTabClientScript {
     private TableLayoutPanel? _grid;
     private Label? CategoryDisplayLabel;
     private TouchTriggerButton[] categoryButtons = Array.Empty<TouchTriggerButton>();
@@ -14,7 +14,7 @@ public class MiddleTabScript {
         categoryButtons = buttons;
         _grid = grid3x3;
         CategoryDisplayLabel = displayLabel;
-        AppState.SelectedValueChanged += RefreshGrid;
+        AppState.SelectedCategoryChanged += RefreshGrid;
         AppState.SelectedItemChanged += RefreshGrid;
         RefreshGrid();
     }
@@ -32,7 +32,7 @@ public class MiddleTabScript {
         _grid.SuspendLayout();
         ClearGrid();
 
-        int maxCells = _grid.ColumnCount * _grid.RowCount; // 9 for a 3x3 grid
+        int maxCells = _grid.ColumnCount * _grid.RowCount;
         int index = 0;
 
         foreach (var pair in itemsDict) {
@@ -66,7 +66,11 @@ public class MiddleTabScript {
 
     private void OnCardSelected(int categoryId, int itemId) {
         MenuItemData? selected = MenuData.GetItem(categoryId, itemId);
-        if (selected != null) {
+        if (selected == null) return;
+        if (AppState.IsSameSelection(categoryId, itemId)) {
+            Debug.WriteLine($"Item added to Cart: {AppState.SelectedItem[0]}, {AppState.SelectedItem[1]}");
+        }
+        else {
             AppState.SetSelectedItem(categoryId, itemId);
             Debug.WriteLine($"Category: {AppState.SelectedItem[0]}, Item: {AppState.SelectedItem[1]}");
         }

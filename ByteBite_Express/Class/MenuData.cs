@@ -5,19 +5,16 @@ public record MenuItemData(int Id, string Name, decimal Price, Image? Icon);
 
 public static class MenuData
 {
-    // Category 1 = Main Dish, Category 2 = Drinks
-    public static readonly Dictionary<int, Dictionary<int, MenuItemData>> Categories = new()
-    {
-        [1] = new Dictionary<int, MenuItemData>
-        {
+    public static readonly Dictionary<int, Dictionary<int, MenuItemData>> Categories = new() {
+        [1] = new Dictionary<int, MenuItemData> {
             [1] = new(1, "Burger", 120m, null),
             [2] = new(2, "Pasta", 150m, null),
             [3] = new(3, "Steak", 280m, null),
             [4] = new(4, "Fried Rice", 95m, null),
             [5] = new(5, "Sandwich", 110m, null),
+            [6] = new(6, "gds", 10m, null),
         },
-        [2] = new Dictionary<int, MenuItemData>
-        {
+        [2] = new Dictionary<int, MenuItemData> {
             [1] = new(1, "Iced Latte", 85m, null),
             [2] = new(2, "Lemonade", 60m, null),
             [3] = new(3, "Matcha", 95m, null),

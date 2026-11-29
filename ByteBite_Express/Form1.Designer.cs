@@ -45,12 +45,14 @@
             MenuGrid = new TableLayoutPanel();
             CategoryDisplayLabel = new Label();
             panel1 = new Panel();
+            SwitchWindow = new Button();
             MainBackground.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
             TabLeft.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
             tableLayoutPanel4.SuspendLayout();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // MainBackground
@@ -81,9 +83,9 @@
             // tableLayoutPanel3
             // 
             tableLayoutPanel3.ColumnCount = 3;
-            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 31.25F));
-            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 37.5F));
-            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 31.25F));
+            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             tableLayoutPanel3.Controls.Add(TabLeft, 0, 0);
             tableLayoutPanel3.Controls.Add(TabRight, 2, 0);
             tableLayoutPanel3.Controls.Add(tableLayoutPanel4, 1, 0);
@@ -103,7 +105,7 @@
             TabLeft.Dock = DockStyle.Fill;
             TabLeft.Location = new Point(3, 3);
             TabLeft.Name = "TabLeft";
-            TabLeft.Size = new Size(242, 326);
+            TabLeft.Size = new Size(192, 326);
             TabLeft.TabIndex = 1;
             // 
             // tableLayoutPanel2
@@ -126,7 +128,7 @@
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
-            tableLayoutPanel2.Size = new Size(236, 232);
+            tableLayoutPanel2.Size = new Size(186, 232);
             tableLayoutPanel2.TabIndex = 7;
             // 
             // categoryBtn2
@@ -138,7 +140,7 @@
             categoryBtn2.Location = new Point(3, 41);
             categoryBtn2.Name = "categoryBtn2";
             categoryBtn2.Padding = new Padding(5, 0, 0, 0);
-            categoryBtn2.Size = new Size(230, 32);
+            categoryBtn2.Size = new Size(180, 32);
             categoryBtn2.TabIndex = 2;
             categoryBtn2.TabStop = false;
             categoryBtn2.Text = "Coffee";
@@ -155,7 +157,7 @@
             categoryBtn6.Location = new Point(3, 193);
             categoryBtn6.Name = "categoryBtn6";
             categoryBtn6.Padding = new Padding(5, 0, 0, 0);
-            categoryBtn6.Size = new Size(230, 36);
+            categoryBtn6.Size = new Size(180, 36);
             categoryBtn6.TabIndex = 6;
             categoryBtn6.TabStop = false;
             categoryBtn6.Text = "Beverage";
@@ -171,7 +173,7 @@
             categoryBtn3.Location = new Point(3, 79);
             categoryBtn3.Name = "categoryBtn3";
             categoryBtn3.Padding = new Padding(5, 0, 0, 0);
-            categoryBtn3.Size = new Size(230, 32);
+            categoryBtn3.Size = new Size(180, 32);
             categoryBtn3.TabIndex = 3;
             categoryBtn3.TabStop = false;
             categoryBtn3.Text = "Pastries";
@@ -187,7 +189,7 @@
             categoryBtn5.Location = new Point(3, 155);
             categoryBtn5.Name = "categoryBtn5";
             categoryBtn5.Padding = new Padding(5, 0, 0, 0);
-            categoryBtn5.Size = new Size(230, 32);
+            categoryBtn5.Size = new Size(180, 32);
             categoryBtn5.TabIndex = 5;
             categoryBtn5.TabStop = false;
             categoryBtn5.Text = "Side Dish";
@@ -203,13 +205,12 @@
             categoryBtn1.Location = new Point(3, 3);
             categoryBtn1.Name = "categoryBtn1";
             categoryBtn1.Padding = new Padding(5, 0, 0, 0);
-            categoryBtn1.Size = new Size(230, 32);
+            categoryBtn1.Size = new Size(180, 32);
             categoryBtn1.TabIndex = 1;
             categoryBtn1.TabStop = false;
             categoryBtn1.Text = "Top Picks";
             categoryBtn1.TextAlign = ContentAlignment.MiddleLeft;
             categoryBtn1.UseVisualStyleBackColor = true;
-            categoryBtn1.Click += categoryBtn1_Click;
             // 
             // categoryBtn4
             // 
@@ -220,7 +221,7 @@
             categoryBtn4.Location = new Point(3, 117);
             categoryBtn4.Name = "categoryBtn4";
             categoryBtn4.Padding = new Padding(5, 0, 0, 0);
-            categoryBtn4.Size = new Size(230, 32);
+            categoryBtn4.Size = new Size(180, 32);
             categoryBtn4.TabIndex = 4;
             categoryBtn4.TabStop = false;
             categoryBtn4.Text = "Main Dish";
@@ -233,7 +234,7 @@
             categoryLabel.AutoSize = true;
             categoryLabel.Font = new Font("Bahnschrift SemiCondensed", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             categoryLabel.ForeColor = Color.FromArgb(100, 36, 29);
-            categoryLabel.Location = new Point(5, 21);
+            categoryLabel.Location = new Point(5, 20);
             categoryLabel.Name = "categoryLabel";
             categoryLabel.Size = new Size(110, 28);
             categoryLabel.TabIndex = 0;
@@ -243,9 +244,9 @@
             // 
             TabRight.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             TabRight.BackColor = Color.FromArgb(154, 171, 145);
-            TabRight.Location = new Point(548, 3);
+            TabRight.Location = new Point(598, 3);
             TabRight.Name = "TabRight";
-            TabRight.Size = new Size(243, 326);
+            TabRight.Size = new Size(193, 326);
             TabRight.TabIndex = 2;
             // 
             // tableLayoutPanel4
@@ -255,13 +256,13 @@
             tableLayoutPanel4.Controls.Add(MenuGrid, 0, 1);
             tableLayoutPanel4.Controls.Add(CategoryDisplayLabel, 0, 0);
             tableLayoutPanel4.Dock = DockStyle.Fill;
-            tableLayoutPanel4.Location = new Point(251, 3);
+            tableLayoutPanel4.Location = new Point(201, 3);
             tableLayoutPanel4.Name = "tableLayoutPanel4";
             tableLayoutPanel4.RowCount = 3;
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 20.930233F));
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 58.13954F));
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 20.930233F));
-            tableLayoutPanel4.Size = new Size(291, 326);
+            tableLayoutPanel4.Size = new Size(391, 326);
             tableLayoutPanel4.TabIndex = 3;
             // 
             // MenuGrid
@@ -277,7 +278,7 @@
             MenuGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
             MenuGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
             MenuGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
-            MenuGrid.Size = new Size(285, 183);
+            MenuGrid.Size = new Size(385, 183);
             MenuGrid.TabIndex = 0;
             // 
             // CategoryDisplayLabel
@@ -288,18 +289,29 @@
             CategoryDisplayLabel.ForeColor = Color.FromArgb(100, 36, 29);
             CategoryDisplayLabel.Location = new Point(3, 0);
             CategoryDisplayLabel.Name = "CategoryDisplayLabel";
-            CategoryDisplayLabel.Size = new Size(285, 68);
+            CategoryDisplayLabel.Size = new Size(385, 68);
             CategoryDisplayLabel.TabIndex = 3;
             CategoryDisplayLabel.Text = "label2";
             // 
             // panel1
             // 
             panel1.BackColor = Color.FromArgb(250, 246, 238);
+            panel1.Controls.Add(SwitchWindow);
             panel1.Dock = DockStyle.Fill;
             panel1.Location = new Point(3, 3);
             panel1.Name = "panel1";
             panel1.Size = new Size(794, 106);
             panel1.TabIndex = 1;
+            // 
+            // SwitchWindow
+            // 
+            SwitchWindow.Location = new Point(703, -3);
+            SwitchWindow.Name = "SwitchWindow";
+            SwitchWindow.Size = new Size(94, 29);
+            SwitchWindow.TabIndex = 0;
+            SwitchWindow.Text = "switch";
+            SwitchWindow.UseVisualStyleBackColor = true;
+            SwitchWindow.Click += SwitchWindow_Click;
             // 
             // Form1
             // 
@@ -318,6 +330,7 @@
             tableLayoutPanel2.ResumeLayout(false);
             tableLayoutPanel4.ResumeLayout(false);
             tableLayoutPanel4.PerformLayout();
+            panel1.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -339,5 +352,6 @@
         private TableLayoutPanel tableLayoutPanel4;
         private Panel panel1;
         private TableLayoutPanel MenuGrid;
+        private Button SwitchWindow;
     }
 }
