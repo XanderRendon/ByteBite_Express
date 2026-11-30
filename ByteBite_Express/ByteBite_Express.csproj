@@ -13,9 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="Class\WindowPopup.cs">
-      <SubType>Component</SubType>
-    </Compile>
+    <Compile Update="Class\WindowPopup.cs" />
   </ItemGroup>
 
 </Project>

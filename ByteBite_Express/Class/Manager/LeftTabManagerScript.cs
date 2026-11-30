@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -6,17 +7,34 @@ public class LeftTabManagerScript
 {
     private TouchTriggerButton[] managerButtons = Array.Empty<TouchTriggerButton>();
     private Label? ManagerDisplayLabel;
-    public void Run(TouchTriggerButton[] buttons, Label displayLabel)
+    private Form? MainWindow;
+    private TableLayoutPanel? SubHeader;
+    private TableLayoutPanel? MainPanel;
+    public void Run(TouchTriggerButton[] buttons, Label displayLabel, Form mainWindow, TableLayoutPanel subHeader, TableLayoutPanel mainPanel)
     {
         managerButtons = buttons;
         ManagerDisplayLabel = displayLabel;
-        AppState.SelectedManagerNavChanged += SetSelectedButtonGroup;
+        MainWindow = mainWindow;
+        SubHeader = subHeader;
+        MainPanel = mainPanel;
+        Debug.WriteLine(SubHeader.Name, " - Menu Management 1");
+        AppState.SelectedManagerNavChanged += ChangePanelContent;
         for (int i = 0; i < managerButtons.Length; i++)
         {
             int categoryId = i + 1;
             managerButtons[i].Click += (sender, e) => CategoryBtn_Click(categoryId);
         }
         SetSelectedButtonGroup();
+    }
+    private void ChangePanelContent() {
+        CustomFunction.ClearRowControls(MainPanel, 1);
+        CustomFunction.ClearColumnControls(SubHeader, 1);
+        SetSelectedButtonGroup();
+        if (AppState.SelectedManagerNavValue == 3) {
+            var panelSection = new MenuManagementPanel(MainWindow, MainPanel, SubHeader);
+            panelSection.LoadProducts();
+            MainPanel.Controls.Add(panelSection, 0, 1);
+        }
     }
     private void SetSelectedButtonGroup()
     {
@@ -30,8 +48,7 @@ public class LeftTabManagerScript
         managerButtons[AppState.SelectedManagerNavValue - 1].BackColor = Color.FromArgb(245, 238, 224);
         ManagerDisplayLabel.Text = managerButtons[AppState.SelectedManagerNavValue - 1].Text;
     }
-    private void CategoryBtn_Click(int value)
-    {
+    private void CategoryBtn_Click(int value) {
         AppState.SelectedManagerNavValue = value;
     }
 }

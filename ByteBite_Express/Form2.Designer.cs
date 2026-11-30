@@ -39,24 +39,16 @@ namespace ByteBite_Express
             managerNavBtn1 = new TouchTriggerButton();
             tableLayoutPanel1 = new TableLayoutPanel();
             tableLayoutPanel2 = new TableLayoutPanel();
-            tableLayoutPanel4 = new TableLayoutPanel();
-            tableLayoutPanel5 = new TableLayoutPanel();
+            MainPanel = new TableLayoutPanel();
+            SubHeader = new TableLayoutPanel();
             managerDisplayLabel = new Label();
-            managerTopPanel1 = new Panel();
-            tableLayoutPanel6 = new TableLayoutPanel();
-            modifyCategoriesBtn = new System.Windows.Forms.Button();
-            addNewItemButton = new System.Windows.Forms.Button();
-            CategoryOptionBox = new System.Windows.Forms.ComboBox();
-            MangerNavPanel1 = new Panel();
             mainBackground = new Panel();
             leftTab.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
-            tableLayoutPanel4.SuspendLayout();
-            tableLayoutPanel5.SuspendLayout();
-            managerTopPanel1.SuspendLayout();
-            tableLayoutPanel6.SuspendLayout();
+            MainPanel.SuspendLayout();
+            SubHeader.SuspendLayout();
             mainBackground.SuspendLayout();
             SuspendLayout();
             // 
@@ -187,7 +179,7 @@ namespace ByteBite_Express
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 28.5714283F));
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 71.42857F));
             tableLayoutPanel2.Controls.Add(leftTab, 0, 0);
-            tableLayoutPanel2.Controls.Add(tableLayoutPanel4, 1, 0);
+            tableLayoutPanel2.Controls.Add(MainPanel, 1, 0);
             tableLayoutPanel2.Dock = DockStyle.Fill;
             tableLayoutPanel2.Location = new Point(3, 115);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
@@ -196,35 +188,33 @@ namespace ByteBite_Express
             tableLayoutPanel2.Size = new Size(794, 332);
             tableLayoutPanel2.TabIndex = 1;
             // 
-            // tableLayoutPanel4
+            // MainPanel
             // 
-            tableLayoutPanel4.ColumnCount = 1;
-            tableLayoutPanel4.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanel4.Controls.Add(tableLayoutPanel5, 0, 0);
-            tableLayoutPanel4.Controls.Add(MangerNavPanel1, 0, 1);
-            tableLayoutPanel4.Dock = DockStyle.Fill;
-            tableLayoutPanel4.Location = new Point(229, 3);
-            tableLayoutPanel4.Name = "tableLayoutPanel4";
-            tableLayoutPanel4.RowCount = 2;
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 15.7894735F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 84.2105255F));
-            tableLayoutPanel4.Size = new Size(562, 326);
-            tableLayoutPanel4.TabIndex = 1;
+            MainPanel.ColumnCount = 1;
+            MainPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            MainPanel.Controls.Add(SubHeader, 0, 0);
+            MainPanel.Dock = DockStyle.Fill;
+            MainPanel.Location = new Point(229, 3);
+            MainPanel.Name = "MainPanel";
+            MainPanel.RowCount = 2;
+            MainPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
+            MainPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 85F));
+            MainPanel.Size = new Size(562, 326);
+            MainPanel.TabIndex = 1;
             // 
-            // tableLayoutPanel5
+            // SubHeader
             // 
-            tableLayoutPanel5.ColumnCount = 2;
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
-            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60F));
-            tableLayoutPanel5.Controls.Add(managerDisplayLabel, 0, 0);
-            tableLayoutPanel5.Controls.Add(managerTopPanel1, 1, 0);
-            tableLayoutPanel5.Dock = DockStyle.Fill;
-            tableLayoutPanel5.Location = new Point(3, 3);
-            tableLayoutPanel5.Name = "tableLayoutPanel5";
-            tableLayoutPanel5.RowCount = 1;
-            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel5.Size = new Size(556, 45);
-            tableLayoutPanel5.TabIndex = 0;
+            SubHeader.ColumnCount = 2;
+            SubHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
+            SubHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60F));
+            SubHeader.Controls.Add(managerDisplayLabel, 0, 0);
+            SubHeader.Dock = DockStyle.Fill;
+            SubHeader.Location = new Point(3, 3);
+            SubHeader.Name = "SubHeader";
+            SubHeader.RowCount = 1;
+            SubHeader.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            SubHeader.Size = new Size(556, 42);
+            SubHeader.TabIndex = 0;
             // 
             // managerDisplayLabel
             // 
@@ -234,76 +224,10 @@ namespace ByteBite_Express
             managerDisplayLabel.Location = new Point(3, 0);
             managerDisplayLabel.Name = "managerDisplayLabel";
             managerDisplayLabel.Padding = new Padding(10, 0, 0, 0);
-            managerDisplayLabel.Size = new Size(216, 45);
+            managerDisplayLabel.Size = new Size(216, 42);
             managerDisplayLabel.TabIndex = 0;
             managerDisplayLabel.Text = "label1";
             managerDisplayLabel.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // managerTopPanel1
-            // 
-            managerTopPanel1.Controls.Add(tableLayoutPanel6);
-            managerTopPanel1.Dock = DockStyle.Fill;
-            managerTopPanel1.Location = new Point(225, 3);
-            managerTopPanel1.Name = "managerTopPanel1";
-            managerTopPanel1.Size = new Size(328, 39);
-            managerTopPanel1.TabIndex = 1;
-            // 
-            // tableLayoutPanel6
-            // 
-            tableLayoutPanel6.ColumnCount = 3;
-            tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
-            tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
-            tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
-            tableLayoutPanel6.Controls.Add(modifyCategoriesBtn, 1, 0);
-            tableLayoutPanel6.Controls.Add(addNewItemButton, 2, 0);
-            tableLayoutPanel6.Controls.Add(CategoryOptionBox, 0, 0);
-            tableLayoutPanel6.Dock = DockStyle.Fill;
-            tableLayoutPanel6.Location = new Point(0, 0);
-            tableLayoutPanel6.Name = "tableLayoutPanel6";
-            tableLayoutPanel6.RowCount = 1;
-            tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel6.Size = new Size(328, 39);
-            tableLayoutPanel6.TabIndex = 0;
-            // 
-            // modifyCategoriesBtn
-            // 
-            modifyCategoriesBtn.Dock = DockStyle.Fill;
-            modifyCategoriesBtn.Font = new Font("Bahnschrift SemiCondensed", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            modifyCategoriesBtn.Location = new Point(134, 3);
-            modifyCategoriesBtn.Name = "modifyCategoriesBtn";
-            modifyCategoriesBtn.Size = new Size(92, 33);
-            modifyCategoriesBtn.TabIndex = 2;
-            modifyCategoriesBtn.Text = "Modify Categories";
-            modifyCategoriesBtn.UseVisualStyleBackColor = true;
-            // 
-            // addNewItemButton
-            // 
-            addNewItemButton.Dock = DockStyle.Fill;
-            addNewItemButton.Font = new Font("Bahnschrift SemiCondensed", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            addNewItemButton.Location = new Point(232, 3);
-            addNewItemButton.Name = "addNewItemButton";
-            addNewItemButton.Size = new Size(93, 33);
-            addNewItemButton.TabIndex = 1;
-            addNewItemButton.Text = "Add New Item";
-            addNewItemButton.UseVisualStyleBackColor = true;
-            // 
-            // CategoryOptionBox
-            // 
-            CategoryOptionBox.Dock = DockStyle.Fill;
-            CategoryOptionBox.FormattingEnabled = true;
-            CategoryOptionBox.Location = new Point(3, 3);
-            CategoryOptionBox.Name = "CategoryOptionBox";
-            CategoryOptionBox.Size = new Size(125, 28);
-            CategoryOptionBox.TabIndex = 0;
-            // 
-            // MangerNavPanel1
-            // 
-            MangerNavPanel1.AutoScroll = true;
-            MangerNavPanel1.Dock = DockStyle.Fill;
-            MangerNavPanel1.Location = new Point(3, 54);
-            MangerNavPanel1.Name = "MangerNavPanel1";
-            MangerNavPanel1.Size = new Size(556, 269);
-            MangerNavPanel1.TabIndex = 1;
             // 
             // mainBackground
             // 
@@ -327,11 +251,9 @@ namespace ByteBite_Express
             tableLayoutPanel3.ResumeLayout(false);
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel2.ResumeLayout(false);
-            tableLayoutPanel4.ResumeLayout(false);
-            tableLayoutPanel5.ResumeLayout(false);
-            tableLayoutPanel5.PerformLayout();
-            managerTopPanel1.ResumeLayout(false);
-            tableLayoutPanel6.ResumeLayout(false);
+            MainPanel.ResumeLayout(false);
+            SubHeader.ResumeLayout(false);
+            SubHeader.PerformLayout();
             mainBackground.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -348,15 +270,9 @@ namespace ByteBite_Express
         private TouchTriggerButton managerNavBtn2;
         private TouchTriggerButton managerNavBtn3;
         private TouchTriggerButton managerNavBtn4;
-        private TableLayoutPanel tableLayoutPanel4;
-        private TableLayoutPanel tableLayoutPanel5;
+        private TableLayoutPanel MainPanel;
+        private TableLayoutPanel SubHeader;
         private Label managerDisplayLabel;
-        private Panel MangerNavPanel1;
         private Panel mainBackground;
-        private System.Windows.Forms.Button addNewItemButton;
-        private System.Windows.Forms.ComboBox CategoryOptionBox;
-        private Panel managerTopPanel1;
-        private TableLayoutPanel tableLayoutPanel6;
-        private System.Windows.Forms.Button modifyCategoriesBtn;
     }
 }
