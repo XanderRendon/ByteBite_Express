@@ -16,7 +16,7 @@ public class MiddleTabClientScript {
         CategoryDisplayLabel = displayLabel;
         AppState.SelectedCategoryChanged += RefreshGrid;
         AppState.SelectedItemChanged += RefreshGrid;
-        RefreshGrid();
+        //RefreshGrid();
     }
     private void RefreshGrid() {
         if (AppState.SelectedCategoryValue < 1 || AppState.SelectedCategoryValue > categoryButtons.Length) { return;}
@@ -41,12 +41,12 @@ public class MiddleTabClientScript {
             int itemId = pair.Key;
             MenuItemData data = pair.Value;
 
-            var card = new MenuItemCard(categoryId, itemId, data);
-            card.ItemSelected += OnCardSelected;
+            //var card = new MenuItemCard(categoryId, itemId, data, data, data, data);
+            //card.ItemSelected += OnCardSelected;
 
             int col = index % _grid.ColumnCount;
             int row = index / _grid.ColumnCount;
-            _grid.Controls.Add(card, col, row);
+            //_grid.Controls.Add(card, col, row);
             index++;
         }
         foreach (Control control in CustomFunction.GetAllChildControls(_grid)) {

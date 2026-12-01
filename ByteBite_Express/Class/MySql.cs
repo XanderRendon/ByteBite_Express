@@ -73,27 +73,42 @@ namespace ByteBite_Express
             bool show_item,
             string? ImagePath
            );
-        public static List<ProductRowData> FetchProducts() {
+        public static List<ProductRowData> FetchProducts(int? categoryId = null)
+        {
             var list = new List<ProductRowData>();
             using var conn = DatabaseHelper.GetConnection();
             conn.Open();
-            const string sql = @"
-                SELECT
-                    p.id,
-                    p.product_name,
-                    p.category AS category_id,
-                    c.category_name,
-                    p.price,
-                    p.stock,
-                    p.available,
-                    p.show_item,
-                    p.image_path
-                FROM products p
-                LEFT JOIN categories c ON p.category = c.id
-                ORDER BY p.id ASC;";
+
+            string sql = @"
+        SELECT
+            p.id,
+            p.product_name,
+            p.category AS category_id,
+            c.category_name,
+            p.price,
+            p.stock,
+            p.available,
+            p.show_item,
+            p.image_path
+        FROM products p
+        LEFT JOIN categories c ON p.category = c.id";
+
+            if (categoryId.HasValue)
+            {
+                sql += " WHERE p.category = @categoryId";
+            }
+
+            sql += " ORDER BY p.id ASC;";
+
             using var cmd = new MySqlCommand(sql, conn);
+            if (categoryId.HasValue)
+            {
+                cmd.Parameters.AddWithValue("@categoryId", categoryId.Value);
+            }
+
             using var reader = cmd.ExecuteReader();
-            while (reader.Read()) {
+            while (reader.Read())
+            {
                 int id = reader.GetInt32("id");
                 string name = reader.GetString("product_name");
                 int? catId = reader.IsDBNull(reader.GetOrdinal("category_id"))
@@ -109,8 +124,10 @@ namespace ByteBite_Express
                 string? imgPath = reader.IsDBNull(reader.GetOrdinal("image_path"))
                     ? null
                     : reader.GetString("image_path");
+
                 list.Add(new ProductRowData(id, name, catId, catName, price, stock, available, show_item, imgPath));
             }
+
             return list;
         }
 

@@ -27,3 +27,4 @@ public class LeftTabClientScript
         AppState.SelectedCategoryValue = value;
     }
 }
+
