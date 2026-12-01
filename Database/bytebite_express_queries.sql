@@ -1,4 +1,8 @@
 
+-- =========================================
+-- BYTEBITE EXPRESS DATABASE QUERIES
+-- =========================================
+
 USE bytebite_express;
 
 -- 1. DISPLAY ALL AVAILABLE MENU ITEMS
@@ -41,7 +45,7 @@ WHERE o.receipt_code = 'BBE-0001';
 -- 6. DISPLAY TOTAL SALES
 SELECT
     COUNT(*) AS total_orders,
-    SUM(total) AS total_sales
+    COALESCE(SUM(total), 0.00) AS total_sales
 FROM orders;
 
 -- 7. DISPLAY LOW STOCK ITEMS
