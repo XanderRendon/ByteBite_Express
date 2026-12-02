@@ -1,7 +1,11 @@
 
+-- =========================================
+-- BYTEBITE EXPRESS SEED DATA
+-- =========================================
+
 USE bytebite_express;
 
-INSERT INTO menu_items
+INSERT IGNORE INTO menu_items
 (name, category, price, icon_path, stock_qty, is_top_pick, is_available)
 VALUES
 ('Classic Burger', 'Burgers', 30.00, NULL, 50, TRUE, TRUE),
@@ -13,11 +17,5 @@ VALUES
 ('Pepsi', 'Drinks', 15.00, NULL, 100, FALSE, TRUE),
 ('Iced Tea', 'Drinks', 20.00, NULL, 80, FALSE, TRUE);
 
--- CHECK INSERTED MENU ITEMS
+-- CHECK SEEDED MENU ITEMS
 SELECT * FROM menu_items;
-
-
-
-
-
-
