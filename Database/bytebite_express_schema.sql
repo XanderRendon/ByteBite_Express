@@ -1,106 +1,63 @@
 
+-- =========================================
+-- BYTEBITE EXPRESS DATABASE SCHEMA
+-- =========================================
+
+CREATE DATABASE IF NOT EXISTS bytebite_express;
 USE bytebite_express;
 
-INSERT INTO menu_items
-(name, category, price, icon_path, stock_qty, is_top_pick, is_available)
-VALUES
-('Classic Burger', 'Burgers', 30.00, NULL, 50, TRUE, TRUE),
-('Cheese Burger', 'Burgers', 40.00, NULL, 40, TRUE, TRUE),
-('Chicken Burger', 'Burgers', 45.00, NULL, 35, FALSE, TRUE),
-('French Fries', 'Sides', 25.00, NULL, 60, TRUE, TRUE),
-('Fried Chicken', 'Meals', 75.00, NULL, 30, TRUE, TRUE),
-('Rice Meal', 'Meals', 60.00, NULL, 40, FALSE, TRUE),
-('Pepsi', 'Drinks', 15.00, NULL, 100, FALSE, TRUE),
-('Iced Tea', 'Drinks', 20.00, NULL, 80, FALSE, TRUE);
+-- 1. MENU ITEMS TABLE
+CREATE TABLE IF NOT EXISTS menu_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    icon_path VARCHAR(255) DEFAULT NULL,
+    stock_qty INT NOT NULL DEFAULT 0,
+    is_top_pick BOOLEAN NOT NULL DEFAULT FALSE,
+    is_available BOOLEAN NOT NULL DEFAULT FALSE,
 
--- CHECK INSERTED MENU ITEMS
-SELECT * FROM menu_items;
+    CONSTRAINT uq_menu_items_name UNIQUE (name),
+    CONSTRAINT chk_menu_price CHECK (price >= 0),
+    CONSTRAINT chk_menu_stock CHECK (stock_qty >= 0)
+) ENGINE=InnoDB;
 
+-- 2. ORDERS TABLE
+CREATE TABLE IF NOT EXISTS orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    receipt_code VARCHAR(50) NOT NULL UNIQUE,
+    subtotal DECIMAL(10,2) NOT NULL,
+    tax DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    total DECIMAL(10,2) NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'Pending Counter',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
+    CONSTRAINT chk_orders_subtotal CHECK (subtotal >= 0),
+    CONSTRAINT chk_orders_tax CHECK (tax >= 0),
+    CONSTRAINT chk_orders_total CHECK (total >= 0)
+) ENGINE=InnoDB;
 
+-- 3. ORDER ITEMS TABLE
+CREATE TABLE IF NOT EXISTS order_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    menu_item_id INT NOT NULL,
+    quantity INT NOT NULL,
+    unit_price DECIMAL(10,2) NOT NULL,
 
-USE bytebite_express;
+    CONSTRAINT chk_order_quantity CHECK (quantity > 0),
+    CONSTRAINT chk_order_unit_price CHECK (unit_price >= 0),
 
--- CREATE A TEST ORDER
-INSERT INTO orders
-(receipt_code, subtotal, tax, total, status)
-VALUES
-('BBE-0001', 105.00, 0.00, 105.00, 'Pending Counter');
+    CONSTRAINT fk_order_items_order
+        FOREIGN KEY (order_id)
+        REFERENCES orders(id)
+        ON DELETE CASCADE,
 
--- ADD ITEMS TO THE ORDER
-INSERT INTO order_items
-(order_id, menu_item_id, quantity, unit_price)
-VALUES
-(1, 1, 2, 30.00),
-(1, 7, 3, 15.00);
+    CONSTRAINT fk_order_items_menu
+        FOREIGN KEY (menu_item_id)
+        REFERENCES menu_items(id)
+        ON DELETE RESTRICT,
 
--- VIEW ORDER DETAILS
-SELECT
-    o.receipt_code,
-    o.status,
-    m.name AS item_name,
-    oi.quantity,
-    oi.unit_price,
-    (oi.quantity * oi.unit_price) AS line_total,
-    o.subtotal,
-    o.tax,
-    o.total,
-    o.created_at
-FROM orders o
-JOIN order_items oi ON o.id = oi.order_id
-JOIN menu_items m ON oi.menu_item_id = m.id
-WHERE o.receipt_code = 'BBE-0001';
-
-
-
-
-
-USE bytebite_express;
-
--- 1. DISPLAY ALL AVAILABLE MENU ITEMS
-SELECT *
-FROM menu_items
-WHERE is_available = TRUE;
-
--- 2. DISPLAY MENU BY CATEGORY
-SELECT *
-FROM menu_items
-WHERE category = 'Burgers';
-
--- 3. SEARCH MENU ITEMS
-SELECT *
-FROM menu_items
-WHERE name LIKE '%Burger%';
-
--- 4. DISPLAY ALL ORDERS
-SELECT *
-FROM orders
-ORDER BY created_at DESC;
-
--- 5. DISPLAY A COMPLETE RECEIPT
-SELECT
-    o.receipt_code,
-    m.name AS item_name,
-    oi.quantity,
-    oi.unit_price,
-    oi.quantity * oi.unit_price AS line_total,
-    o.subtotal,
-    o.tax,
-    o.total,
-    o.status,
-    o.created_at
-FROM orders o
-JOIN order_items oi ON o.id = oi.order_id
-JOIN menu_items m ON oi.menu_item_id = m.id
-WHERE o.receipt_code = 'BBE-0001';
-
--- 6. DISPLAY TOTAL SALES
-SELECT
-    COUNT(*) AS total_orders,
-    SUM(total) AS total_sales
-FROM orders;
-
--- 7. DISPLAY LOW STOCK ITEMS
-SELECT name, stock_qty
-FROM menu_items
-WHERE stock_qty <= 10;
+    INDEX idx_order_items_order (order_id),
+    INDEX idx_order_items_menu (menu_item_id)
+) ENGINE=InnoDB;
