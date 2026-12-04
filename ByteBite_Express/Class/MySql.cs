@@ -4,12 +4,36 @@ namespace ByteBite_Express
 {
     public static class DatabaseHelper
     {
-        private const string ConnectionString =
-            "Server=localhost;Port=3306;Database=counterflow;Uid=root;Pwd=IMGODasdf1234_15;";
-
+        public static event Action? AddedItemToDatabase;
+        private const string ConnectionString = "Server=localhost;Port=3306;Database=counterflow;Uid=root;Pwd=IMGODasdf1234_15;";
+        public static void InvokeAddedItemToDatabase()
+        {
+            AddedItemToDatabase?.Invoke();
+        }
         public static MySqlConnection GetConnection()
         {
             return new MySqlConnection(ConnectionString);
+        }
+        // Category ==================================================================================
+        public sealed class CategoryRowData {
+            public int Id { get; init; }
+            public string CategoryName { get; init; } = string.Empty;
+        }
+
+        public static CategoryRowData? FetchCategoryById(int categoryId) {
+            if (categoryId <= 0) return null;
+            using var conn = GetConnection();
+            conn.Open();
+            const string sql = @"SELECT id, category_name FROM categories WHERE id = @id LIMIT 1;";
+            using var cmd = new MySqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@id", categoryId);
+            using var reader = cmd.ExecuteReader();
+            if (!reader.Read()) return null;
+
+            return new CategoryRowData {
+                Id = reader.GetInt32("id"),
+                CategoryName = reader.GetString("category_name")
+            };
         }
 
         public static bool UpdateCategoryInDb(int categoryId, string newName) {
@@ -80,7 +104,7 @@ namespace ByteBite_Express
             conn.Open();
 
             string sql = @"
-        SELECT
+            SELECT
             p.id,
             p.product_name,
             p.category AS category_id,
@@ -90,14 +114,11 @@ namespace ByteBite_Express
             p.available,
             p.show_item,
             p.image_path
-        FROM products p
-        LEFT JOIN categories c ON p.category = c.id";
-
-            if (categoryId.HasValue)
-            {
+            FROM products p
+            LEFT JOIN categories c ON p.category = c.id";
+            if (categoryId.HasValue) {
                 sql += " WHERE p.category = @categoryId";
             }
-
             sql += " ORDER BY p.id ASC;";
 
             using var cmd = new MySqlCommand(sql, conn);
@@ -169,6 +190,86 @@ namespace ByteBite_Express
             cmd.Parameters.AddWithValue("@id", id);
             cmd.ExecuteNonQuery();
             return true;
+        }
+
+        public static bool SaveProduct(string nameText, string priceText, string stockText, string? finalImagePath, int? selectedCategoryId, int? editProductId)
+        {
+            string productName = nameText.Trim();
+            if (string.IsNullOrWhiteSpace(productName)) {
+                MessageBox.Show("Please enter a product name.", "Missing Input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (!decimal.TryParse(priceText.Trim(), out decimal price) || price < 0) {
+                MessageBox.Show("Enter a valid price (0 or higher).", "Invalid Price", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (!int.TryParse(stockText.Trim(), out int stock) || stock < 0) {
+                MessageBox.Show("Enter a valid stock quantity (0 or higher).", "Invalid Stock", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            try {
+                using var conn = DatabaseHelper.GetConnection();
+                conn.Open();
+
+                if (editProductId.HasValue) {
+                    const string updateSql = @"
+                    UPDATE products
+                    SET product_name = @product_name,
+                        category = @category,
+                        price = @price,
+                        stock = @stock,
+                        available = @available,
+                        image_path = @image_path
+                    WHERE id = @id;";
+
+                    using var cmd = new MySqlCommand(updateSql, conn);
+                    cmd.Parameters.AddWithValue("@id", editProductId.Value);
+                    cmd.Parameters.AddWithValue("@product_name", productName);
+                    cmd.Parameters.AddWithValue("@category", selectedCategoryId.HasValue ? selectedCategoryId.Value : DBNull.Value);
+                    cmd.Parameters.AddWithValue("@price", price);
+                    cmd.Parameters.AddWithValue("@stock", stock);
+                    cmd.Parameters.AddWithValue("@available", stock > 0);
+                    cmd.Parameters.AddWithValue("@image_path", finalImagePath != null ? finalImagePath : DBNull.Value);
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Product updated successfully.", "Updated", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else {
+                    const string insertSql = @"
+                    INSERT INTO products (product_name, category, price, stock, available, image_path)
+                    VALUES (@product_name, @category, @price, @stock, @available, @image_path);";
+
+                    using var cmd = new MySqlCommand(insertSql, conn);
+                    cmd.Parameters.AddWithValue("@product_name", productName);
+                    cmd.Parameters.AddWithValue("@category", selectedCategoryId.HasValue ? selectedCategoryId.Value : DBNull.Value);
+                    cmd.Parameters.AddWithValue("@price", price);
+                    cmd.Parameters.AddWithValue("@stock", stock);
+                    cmd.Parameters.AddWithValue("@available", stock > 0);
+                    cmd.Parameters.AddWithValue("@image_path", finalImagePath != null ? finalImagePath : DBNull.Value);
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Product saved successfully.", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                DatabaseHelper.InvokeAddedItemToDatabase();
+                AddedItemToDatabase?.Invoke();
+                return true;
+            }
+            catch (Exception ex) {
+                MessageBox.Show($"Failed to save product: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
+        public static bool IsProductAvailable(int itemId) {
+            if (itemId <= 0) return false;
+            using var conn = GetConnection();
+            conn.Open();
+            const string sql = @"SELECT available, stock FROM products WHERE id = @id LIMIT 1;";
+            using var cmd = new MySqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@id", itemId);
+            using var reader = cmd.ExecuteReader();
+            if (!reader.Read()) return false;
+            bool available = reader.GetBoolean("available");
+            int stock = reader.IsDBNull(reader.GetOrdinal("stock")) ? 0 : reader.GetInt32("stock");
+            return available && stock > 0;
         }
     }
 }

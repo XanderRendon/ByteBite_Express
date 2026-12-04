@@ -18,7 +18,7 @@ namespace ByteBite_Express
             InitializeComponent();
             managerNavButtons = new[] { managerNavBtn1, managerNavBtn2, managerNavBtn3, managerNavBtn4 };
             leftTabManagerScript.Run(managerNavButtons, managerDisplayLabel, this, SubHeader, MainPanel);
-            Debug.WriteLine(SubHeader.Name, " - Menu Management 2");
+            
         }
     }
 }

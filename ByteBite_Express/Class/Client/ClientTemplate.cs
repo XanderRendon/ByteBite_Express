@@ -21,6 +21,76 @@ public class CategoryButtonTemplate : TouchTriggerButton {
         ForeColor = textColor;
     }
 }
+public class CartItemCard : Panel
+{
+    public int ItemId { get; }
+    public double TotalPrice { get; }
+    public event Action<int>? ItemSelected;
+    public CartItemCard(int itemId, string name, double price, int quantity)
+    {
+        ItemId = itemId;
+        TotalPrice = price * quantity;
+        Height = 42;
+        Margin = new Padding(4);
+        Cursor = Cursors.Hand;
+        BackColor = Color.FromArgb(250, 246, 218);
+
+        var table = new TableLayoutPanel {
+            Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
+            Dock = DockStyle.Fill,
+            RowCount = 1,
+            ColumnCount = 4,
+            Cursor = Cursors.Hand,
+        };
+        table.ColumnStyles.Clear();
+        table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 10F));
+        table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60F));
+        table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+        table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 10F));
+
+        var quantityLabel = new Label {
+            Text = quantity.ToString() + "x",
+            Dock = DockStyle.Fill,
+            TextAlign = ContentAlignment.MiddleCenter,
+            Cursor = Cursors.Hand,
+            ForeColor = Color.FromArgb(107, 89, 76),
+            Font = new Font("Bahnschrift SemiCondensed", 8F, FontStyle.Bold),
+        };
+        table.Controls.Add(quantityLabel, 0, 0);
+
+        var nameLabel = new Label {
+            Text = name,
+            Dock = DockStyle.Fill,
+            TextAlign = ContentAlignment.MiddleLeft,
+            Cursor = Cursors.Hand,
+            ForeColor = Color.FromArgb(107, 89, 76),
+            Font = new Font("Bahnschrift SemiCondensed", 8F, FontStyle.Bold),
+        };
+        table.Controls.Add(nameLabel, 1, 0);
+
+        var priceLabel = new Label {
+            Text = (price * quantity).ToString("0.00"),
+            Dock = DockStyle.Fill,
+            TextAlign = ContentAlignment.MiddleCenter,
+            Cursor = Cursors.Hand,
+            ForeColor = Color.FromArgb(107, 89, 76),
+            Font = new Font("Bahnschrift SemiCondensed", 7F)
+        };
+        table.Controls.Add(priceLabel, 2, 0);
+        Controls.Add(table);
+        void OnClick(object? s, EventArgs e) => ItemSelected?.Invoke(ItemId);
+        Click += OnClick;
+        table.Click += OnClick;
+        nameLabel.Click += OnClick;
+        priceLabel.Click += OnClick;
+    }
+    public double GetTotalPrice() {
+        return TotalPrice;
+    }
+}
+
+
+
 public class MenuItemCard : Panel
 {
     public int CategoryId { get; }
@@ -62,7 +132,7 @@ public class MenuItemCard : Panel
 
         IconBox = new PictureBox
         {
-            SizeMode = PictureBoxSizeMode.Zoom,
+            SizeMode = PictureBoxSizeMode.StretchImage,
             Dock = DockStyle.Fill,
             Cursor = isAvailable ? Cursors.Hand : Cursors.Default,
         };

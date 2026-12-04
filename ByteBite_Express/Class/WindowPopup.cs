@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
 using ByteBite_Express;
@@ -10,7 +11,7 @@ public class ModifyCategoriesPanel : Panel {
     //public event Action? Closed;
     public event Action CategoriesChanged;
     private readonly TextBox AddNewCategoryTextBox;
-    private readonly FlowLayoutPanel CategoryListContainer;
+    private readonly CustomFlowPanel CategoryListContainer;
     public ModifyCategoriesPanel()
     {
         Dock = DockStyle.Fill;
@@ -114,7 +115,7 @@ public class ModifyCategoriesPanel : Panel {
             Font = new Font("Bahnschrift SemiCondensed", 10F),
         };
 
-        CategoryListContainer = new FlowLayoutPanel {
+        CategoryListContainer = new CustomFlowPanel {
             Dock = DockStyle.Fill,
             FlowDirection = FlowDirection.TopDown,
             WrapContents = false,
@@ -363,7 +364,7 @@ public class AddProductPanel : Panel
     private readonly TextBox AddPriceTextBox;
     private readonly TextBox AddStockTextBox;
     private readonly PictureBox AddImagePictureBox;
-    private readonly FlowLayoutPanel CategoryListContainer;
+    private readonly CustomFlowPanel CategoryListContainer;
 
     private int? _selectedCategoryId;
     private string? _sourceImagePath;
@@ -492,7 +493,7 @@ public class AddProductPanel : Panel
         };
         leftAddItemTable.Controls.Add(AddStockTextBox, 0, 2);
 
-        CategoryListContainer = new FlowLayoutPanel
+        CategoryListContainer = new CustomFlowPanel
         {
             Dock = DockStyle.Fill,
             FlowDirection = FlowDirection.TopDown,
@@ -526,7 +527,8 @@ public class AddProductPanel : Panel
             ForeColor = Color.FromArgb(250, 246, 218),
             Font = new Font("Bahnschrift SemiCondensed", 10F, FontStyle.Bold),
         };
-        _saveBtn.Click += (_, _) => SaveProduct();
+        _saveBtn.Click += (_, _) => SaveProduct(
+            EnterProductNameTextBox.Text, AddPriceTextBox.Text, AddStockTextBox.Text, SaveImageLocally(), _selectedCategoryId, _editProductId);
         footerTable.Controls.Add(_saveBtn, 0, 0);
 
         var closeBtn = new TouchTriggerButton
@@ -702,82 +704,13 @@ public class AddProductPanel : Panel
         return Path.Combine("ProductImages", fileName);
     }
 
-    public void SaveProduct()
+    public void SaveProduct(string nameText, string priceText, string stockText, string? finalImagePath, int? selectedCategoryId, int? editProductId)
     {
-        string productName = EnterProductNameTextBox.Text.Trim();
-        if (string.IsNullOrWhiteSpace(productName))
+        bool success = DatabaseHelper.SaveProduct(nameText, priceText, stockText, finalImagePath, selectedCategoryId, editProductId);
+        if (success)
         {
-            MessageBox.Show("Please enter a product name.", "Missing Input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            return;
-        }
-
-        if (!decimal.TryParse(AddPriceTextBox.Text.Trim(), out decimal price) || price < 0)
-        {
-            MessageBox.Show("Enter a valid price (0 or higher).", "Invalid Price", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            return;
-        }
-
-        if (!int.TryParse(AddStockTextBox.Text.Trim(), out int stock) || stock < 0)
-        {
-            MessageBox.Show("Enter a valid stock quantity (0 or higher).", "Invalid Stock", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            return;
-        }
-
-        try
-        {
-            string? finalImagePath = SaveImageLocally();
-
-            using var conn = DatabaseHelper.GetConnection();
-            conn.Open();
-
-            if (_editProductId.HasValue)
-            {
-                const string updateSql = @"
-                    UPDATE products
-                    SET product_name = @product_name,
-                        category = @category,
-                        price = @price,
-                        stock = @stock,
-                        available = @available,
-                        image_path = @image_path
-                    WHERE id = @id;";
-
-                using var cmd = new MySqlCommand(updateSql, conn);
-                cmd.Parameters.AddWithValue("@id", _editProductId.Value);
-                cmd.Parameters.AddWithValue("@product_name", productName);
-                cmd.Parameters.AddWithValue("@category", _selectedCategoryId.HasValue ? _selectedCategoryId.Value : DBNull.Value);
-                cmd.Parameters.AddWithValue("@price", price);
-                cmd.Parameters.AddWithValue("@stock", stock);
-                cmd.Parameters.AddWithValue("@available", stock > 0);
-                cmd.Parameters.AddWithValue("@image_path", finalImagePath != null ? finalImagePath : DBNull.Value);
-                cmd.ExecuteNonQuery();
-
-                MessageBox.Show("Product updated successfully.", "Updated", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            else
-            {
-                const string insertSql = @"
-                    INSERT INTO products (product_name, category, price, stock, available, image_path)
-                    VALUES (@product_name, @category, @price, @stock, @available, @image_path);";
-
-                using var cmd = new MySqlCommand(insertSql, conn);
-                cmd.Parameters.AddWithValue("@product_name", productName);
-                cmd.Parameters.AddWithValue("@category", _selectedCategoryId.HasValue ? _selectedCategoryId.Value : DBNull.Value);
-                cmd.Parameters.AddWithValue("@price", price);
-                cmd.Parameters.AddWithValue("@stock", stock);
-                cmd.Parameters.AddWithValue("@available", stock > 0);
-                cmd.Parameters.AddWithValue("@image_path", finalImagePath != null ? finalImagePath : DBNull.Value);
-                cmd.ExecuteNonQuery();
-
-                MessageBox.Show("Product saved successfully.", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-
-            ProductSaved?.Invoke();
             CustomFunction.ClosePopup(this);
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"Failed to save product: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            Debug.WriteLine("Jlll");
         }
     }
 }

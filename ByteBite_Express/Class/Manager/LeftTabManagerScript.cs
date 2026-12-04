@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
+using ByteBite_Express;
 
 public class LeftTabManagerScript
 {
@@ -33,6 +34,7 @@ public class LeftTabManagerScript
         if (AppState.SelectedManagerNavValue == 3) {
             var panelSection = new MenuManagementPanel(MainWindow, MainPanel, SubHeader);
             panelSection.LoadProducts();
+            DatabaseHelper.AddedItemToDatabase += panelSection.LoadProducts;
             MainPanel.Controls.Add(panelSection, 0, 1);
         }
     }

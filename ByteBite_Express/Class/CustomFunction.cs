@@ -50,21 +50,10 @@ public static class CustomFunction{
         }
     }
 
-    public static int GetSafeRowWidth(FlowLayoutPanel listContainer) {
-        // ClientSize.Width shrinks automatically once the vertical scrollbar appears
-        int scrollbarAllowance = listContainer.VerticalScroll.Visible
-            ? 0
-            : SystemInformation.VerticalScrollBarWidth;
-
-        return Math.Max(
-            100,
-            listContainer.ClientSize.Width
-                - scrollbarAllowance
-                - listContainer.Padding.Horizontal
-                - 6 // accounts for 3px left + 3px right row margin
-        );
+    public static int GetSafeRowWidth(CustomFlowPanel listContainer) {
+        return Math.Max(100, listContainer.ClientSize.Width - 6);
     }
-    public static void UpdateRowWidths(FlowLayoutPanel listContainer) {
+    public static void UpdateRowWidths(CustomFlowPanel listContainer) {
         int width = GetSafeRowWidth(listContainer);
         foreach (Control ctrl in listContainer.Controls) {
             ctrl.Width = width;

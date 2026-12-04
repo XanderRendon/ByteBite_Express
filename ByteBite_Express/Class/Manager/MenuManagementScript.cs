@@ -13,7 +13,7 @@ public class MenuManagementPanel: Panel
     private TableLayoutPanel? MainPanel;
     private TableLayoutPanel? SubHeader;
     private TouchTriggerButton? modifyCategoriesBtn;
-    private FlowLayoutPanel? ItemListContainer;
+    private CustomFlowPanel? ItemListContainer;
     public MenuManagementPanel(Form mainWindow, TableLayoutPanel mainPanel, TableLayoutPanel subHeader) {
         MainWindow = mainWindow;
         MainPanel = mainPanel;
@@ -123,20 +123,12 @@ public class MenuManagementPanel: Panel
         };
         subMainHeaderTable.Controls.Add(label6, 5, 0);
 
-        ItemListContainer = new FlowLayoutPanel {
+        ItemListContainer = new CustomFlowPanel {
             Dock = DockStyle.Fill,
-            FlowDirection = FlowDirection.TopDown,
-            WrapContents = false,
+            //WrapContents = false,
             AutoScroll = true,
-            Padding = new Padding(10),
+            //Padding = new Padding(10),
         };
-        ItemListContainer.FlowDirection = FlowDirection.TopDown;
-        ItemListContainer.WrapContents = false;
-        ItemListContainer.AutoScroll = false;
-        ItemListContainer.HorizontalScroll.Enabled = false;
-        ItemListContainer.HorizontalScroll.Visible = false;
-        ItemListContainer.HorizontalScroll.Maximum = 0;
-        ItemListContainer.AutoScroll = true;
         ItemListContainer.SizeChanged += (s, e) => CustomFunction.UpdateRowWidths(ItemListContainer);
         mainTable.Controls.Add(ItemListContainer, 0, 1);
     }
@@ -180,147 +172,129 @@ public class MenuManagementPanel: Panel
         }
     }
 
-    private Control CreateProductRow(DatabaseHelper.ProductRowData item)
-    {
-        int rowWidth = Math.Max(
-            300,
-            (ItemListContainer?.ClientSize.Width ?? 600)
-                - SystemInformation.VerticalScrollBarWidth
-                - 28
-        );
-
-        var row = new TableLayoutPanel
-        {
+    private Panel CreateProductRow(DatabaseHelper.ProductRowData item) {
+        int rowWidth = Math.Max(300, ItemListContainer.ClientSize.Width - 30);
+        var rowPanel = new Panel {
             Width = rowWidth,
-            Height = 64,
+            Height = 50,
+            BackColor = Color.FromArgb(200, 200, 200),
+        };
+
+
+        var table = new TableLayoutPanel {
             RowCount = 1,
-            ColumnCount = 6,
-            BackColor = Color.White,
-            Margin = new Padding(0, 0, 0, 8),
-            Padding = new Padding(6),
-            Tag = item.Id,
-        };
-
-        float pct = 100F / 6F;
-        for (int i = 0; i < 6; i++)
-            row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, pct));
-
-        // Col 0: Thumbnail + Product Name
-        var productCell = new TableLayoutPanel
-        {
+            ColumnCount = 7,
             Dock = DockStyle.Fill,
-            RowCount = 1,
-            ColumnCount = 2,
-            Margin = Padding.Empty,
+            //Tag = item.Id,
         };
-        productCell.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 52F));
-        productCell.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        table.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 10));
+        table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
+        table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 10));
+        table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 10));
+        table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 10));
+        table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 10));
+        table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30));
+        rowPanel.Controls.Add(table);
 
-        var thumb = new PictureBox
-        {
+        var image = new PictureBox {
             Dock = DockStyle.Fill,
-            SizeMode = PictureBoxSizeMode.Zoom,
-            BackColor = Color.FromArgb(245, 238, 224),
-            Margin = new Padding(0, 2, 6, 2),
+            SizeMode = PictureBoxSizeMode.StretchImage,
         };
-        if (!string.IsNullOrWhiteSpace(item.ImagePath))
-        {
+        if (!string.IsNullOrWhiteSpace(item.ImagePath)) {
             string fullPath = Path.IsPathRooted(item.ImagePath)
                 ? item.ImagePath
                 : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, item.ImagePath);
             if (File.Exists(fullPath))
-                thumb.ImageLocation = fullPath;
+                image.ImageLocation = fullPath;
         }
+        table.Controls.Add(image, 0, 0);
 
-        var lblName = new Label
-        {
+        var nameLabel = new Label {
             Text = item.ProductName,
             Dock = DockStyle.Fill,
             TextAlign = ContentAlignment.MiddleLeft,
             Font = new Font("Bahnschrift SemiCondensed", 10F, FontStyle.Bold),
             ForeColor = Color.FromArgb(43, 27, 18),
-            AutoEllipsis = true,
         };
-        productCell.Controls.Add(thumb, 0, 0);
-        productCell.Controls.Add(lblName, 1, 0);
-        row.Controls.Add(productCell, 0, 0);
+        table.Controls.Add(nameLabel, 1, 0);
 
-        // Col 1: Category
-        row.Controls.Add(new Label
-        {
+        var categoryLabel = new Label {
             Text = item.CategoryName,
             Dock = DockStyle.Fill,
             TextAlign = ContentAlignment.MiddleCenter,
             Font = new Font("Bahnschrift SemiCondensed", 10F),
-        }, 1, 0);
+        };
+        table.Controls.Add(categoryLabel, 2, 0);
 
-        // Col 2: Price
-        row.Controls.Add(new Label
-        {
-            Text = $"${item.Price:0.00}", // or "₱" if using pesos
+        var priceLabel = new Label {
+            Text = $"${item.Price:0.00}",
             Dock = DockStyle.Fill,
             TextAlign = ContentAlignment.MiddleCenter,
             Font = new Font("Bahnschrift SemiCondensed", 10F, FontStyle.Bold),
-        }, 2, 0);
-
-        // Col 3: Stock + Low / Out of Stock badge
-        var stockPanel = new FlowLayoutPanel
-        {
-            Dock = DockStyle.Fill,
-            FlowDirection = FlowDirection.LeftToRight,
-            WrapContents = false,
-            Margin = Padding.Empty,
-            Padding = new Padding(4, 14, 4, 0),
         };
-        stockPanel.Controls.Add(new Label
-        {
-            Text = $"{item.Stock} pcs",
-            AutoSize = true,
-            Font = new Font("Bahnschrift SemiCondensed", 10F, FontStyle.Bold),
-            ForeColor = item.Stock == 0 ? Color.FromArgb(190, 58, 58) : Color.FromArgb(43, 27, 18),
-        });
+        table.Controls.Add(priceLabel, 3, 0);
 
-        if (item.Stock == 0)
-        {
-            stockPanel.Controls.Add(new Label
-            {
-                Text = "Out of Stock",
-                AutoSize = true,
-                BackColor = Color.FromArgb(190, 58, 58),
-                ForeColor = Color.White,
-                Font = new Font("Bahnschrift SemiCondensed", 8F, FontStyle.Bold),
-                Padding = new Padding(4, 2, 4, 2),
-                Margin = new Padding(4, 0, 0, 0),
-            });
+        var stockTable = new TableLayoutPanel {
+            Dock = DockStyle.Fill,
+            RowCount = 1,
+            ColumnCount = 2,
+        };
+        stockTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40));
+        stockTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60));
+        table.Controls.Add(stockTable, 4, 0);
+
+        if (item.Stock > 10) {
+            stockTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            stockTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 0));
+            var stockLabel = new Label {
+                Text = $"{item.Stock} pcs",
+                Dock = DockStyle.Fill,
+                Font = new Font("Bahnschrift SemiCondensed", 10F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(43, 27, 18),
+            };
+            stockTable.Controls.Add(stockLabel, 0, 0);
         }
-        else if (item.Stock <= 5)
-        {
-            stockPanel.Controls.Add(new Label
-            {
-                Text = "Low",
-                AutoSize = true,
+        else if (item.Stock > 1) {
+            var stockLabel = new Label {
+                Text = $"{item.Stock} pcs",
+                Dock = DockStyle.Fill,
+                Font = new Font("Bahnschrift SemiCondensed", 10F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(190, 58, 58),
+            };
+            stockTable.Controls.Add(stockLabel, 0, 0);
+
+            var stockPanel = new Label {
+                Text = "Low Stock",
                 BackColor = Color.FromArgb(235, 175, 40),
                 ForeColor = Color.FromArgb(43, 27, 18),
+                Dock = DockStyle.Fill,
                 Font = new Font("Bahnschrift SemiCondensed", 8F, FontStyle.Bold),
-                Padding = new Padding(4, 2, 4, 2),
-                Margin = new Padding(4, 0, 0, 0),
-            });
+            };
+            stockTable.Controls.Add(stockPanel, 1, 0);
         }
-        row.Controls.Add(stockPanel, 3, 0);
+        else {
+            stockTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            stockTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 0));
+            
+            var stockPanel = new Label {
+                Text = "Out of Stock",
+                BackColor = Color.FromArgb(190, 58, 58),
+                ForeColor = Color.White,
+                Dock = DockStyle.Fill,
+                Font = new Font("Bahnschrift SemiCondensed", 8F, FontStyle.Bold),
+            };
+            stockTable.Controls.Add(stockPanel, 0, 0);
+        }
 
-        // Col 4: Show on Kiosk toggle
-        var kioskToggle = new CheckBox
-        {
+        var kioskToggle = new CheckBox {
             Checked = item.show_item,
             Appearance = Appearance.Button,
             Text = item.show_item ? "ON" : "OFF",
             TextAlign = ContentAlignment.MiddleCenter,
-            Width = 54,
-            Height = 28,
+            Dock = DockStyle.Fill,
             BackColor = item.show_item ? Color.FromArgb(65, 125, 95) : Color.LightGray,
             ForeColor = item.show_item ? Color.White : Color.Black,
-            FlatStyle = FlatStyle.Flat,
-            Margin = new Padding(12, 12, 0, 0),
         };
         kioskToggle.FlatAppearance.BorderSize = 0;
         kioskToggle.CheckedChanged += (_, _) => {
@@ -330,48 +304,46 @@ public class MenuManagementPanel: Panel
             kioskToggle.ForeColor = nextState ? Color.White : Color.Black;
             DatabaseHelper.UpdateShowItemInDb(item.Id, nextState);
         };
-        row.Controls.Add(kioskToggle, 4, 0);
+        table.Controls.Add(kioskToggle, 5, 0);
 
-        // Col 5: Actions (+ Restock, Edit, Delete)
-        var actionsPanel = new FlowLayoutPanel {
+        var actionsPanel = new TableLayoutPanel {
             Dock = DockStyle.Fill,
-            FlowDirection = FlowDirection.LeftToRight,
-            WrapContents = false,
-            Margin = Padding.Empty,
-            Padding = new Padding(2, 12, 2, 0),
+            RowCount = 1,
+            ColumnCount = 3,
         };
+        actionsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33));
+        actionsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33));
+        actionsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33));
+        table.Controls.Add(actionsPanel, 6, 0);
 
         var btnRestock = new Button {
             Text = "+ Restock",
-            Width = 64,
-            Height = 28,
-            FlatStyle = FlatStyle.Flat,
+            Dock = DockStyle.Fill,
             BackColor = Color.FromArgb(245, 238, 224),
+            ForeColor = Color.White,
             Font = new Font("Bahnschrift SemiCondensed", 8.5F, FontStyle.Bold),
         };
         btnRestock.Click += (_, _) => {
-            bool deleted = DatabaseHelper.RestockProduct(item.Id, item.Stock);
-            if (deleted) {
+            bool changed = DatabaseHelper.RestockProduct(item.Id, item.Stock);
+            if (changed) {
                 LoadProducts();
             }
         };
+        actionsPanel.Controls.Add(btnRestock, 0, 0);
 
-        var btnEdit = new Button
-        {
+        var btnEdit = new Button {
             Text = "Edit",
-            Width = 42,
-            Height = 28,
-            FlatStyle = FlatStyle.Flat,
+            Dock = DockStyle.Fill,
             BackColor = Color.FromArgb(230, 224, 212),
+            ForeColor = Color.White,
             Font = new Font("Bahnschrift SemiCondensed", 8.5F, FontStyle.Bold),
         };
         btnEdit.Click += (_, _) => EditProductPriceOrStock(item);
+        actionsPanel.Controls.Add(btnEdit, 1, 0);
 
         var btnDelete = new Button{
             Text = "Delete",
-            Width = 50,
-            Height = 28,
-            FlatStyle = FlatStyle.Flat,
+            Dock = DockStyle.Fill,
             BackColor = Color.FromArgb(190, 58, 58),
             ForeColor = Color.White,
             Font = new Font("Bahnschrift SemiCondensed", 8.5F, FontStyle.Bold),
@@ -382,11 +354,8 @@ public class MenuManagementPanel: Panel
                 LoadProducts();
             }
         };
-        actionsPanel.Controls.Add(btnRestock);
-        actionsPanel.Controls.Add(btnEdit);
-        actionsPanel.Controls.Add(btnDelete);
-        row.Controls.Add(actionsPanel, 5, 0);
-        return row;
+        actionsPanel.Controls.Add(btnDelete, 2, 0);
+        return rowPanel;
     }
     private void EditProductPriceOrStock(DatabaseHelper.ProductRowData item) {
         var editPanel = new AddProductPanel(item.Id);
