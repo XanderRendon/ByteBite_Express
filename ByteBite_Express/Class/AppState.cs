@@ -85,13 +85,18 @@
         CartChanged?.Invoke();
     }
     public static void DecreaseItemQuantity(int itemId, int quantityToDecrease = 1) {
+        //if (itemId <= 0 || quantityToDecrease <= 0) return;
+        //var existing = _cartItems.FirstOrDefault(entry => entry[0] == itemId);
+        //if (existing != null) {
+        //    existing[1] -= quantityToDecrease;
+        //}
+        //else {return;}
+
         if (itemId <= 0 || quantityToDecrease <= 0) return;
         var existing = _cartItems.FirstOrDefault(entry => entry[0] == itemId);
-        if (existing != null) {
-            existing[1] -= quantityToDecrease;
-        }
-        else {return;}
-        CartChanged?.Invoke();
+        if (existing == null) return;
+        SetCartQuantity(itemId, existing[1] - quantityToDecrease);
+        //CartChanged?.Invoke();
     }
     public static void SetCartQuantity(int itemId, int quantity) {
         var existing = _cartItems.FirstOrDefault(entry => entry[0] == itemId);

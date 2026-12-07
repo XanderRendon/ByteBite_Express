@@ -10,11 +10,19 @@ public class RightTabClientScript
     private CustomFlowPanel orderListTable = new CustomFlowPanel();
     private Label totalPriceLabel = new Label();
     private Label totalPriceValue = new Label();
-    public void Run(CustomFlowPanel orderListTable, Label totalPriceLabel, Label totalPriceValue) {
+    private TouchTriggerButton purchaseBtn = new TouchTriggerButton();
+    private TouchTriggerButton clearCartBtn = new TouchTriggerButton();
+    private TextBox customerCommentTextBox = new TextBox();
+    public void Run(CustomFlowPanel orderListTable, Label totalPriceLabel, Label totalPriceValue, TouchTriggerButton purchaseBtn, TouchTriggerButton clearCartBtn, TextBox customerCommentTextBox) {
         this.orderListTable = orderListTable;
         this.totalPriceLabel = totalPriceLabel;
         this.totalPriceValue = totalPriceValue;
+        this.purchaseBtn = purchaseBtn;
+        this.clearCartBtn = clearCartBtn;
+        this.customerCommentTextBox = customerCommentTextBox;
         orderListTable.SizeChanged += (s, e) => CustomFunction.UpdateRowWidths(orderListTable);
+        purchaseBtn.Click += OnPlaceOrder_Click;
+        clearCartBtn.Click += clearCarBtn_Click;
         AppState.CartChanged += RefreshCartList;
     }
 
@@ -73,5 +81,27 @@ public class RightTabClientScript
     }
     private void OnCardTap(int itemId) {
         AppState.DecreaseItemQuantity(itemId);
+    }
+
+    private void OnPlaceOrder_Click(object? sender, EventArgs e) {
+        int[][] cartSnapshot = AppState.CartItems;
+        if (cartSnapshot.Length == 0) {
+            MessageBox.Show("Your cart is empty.", "Cart Empty",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+        try {
+            string note = customerCommentTextBox.Text; // e.g. optional comment before purchase
+            int queueId = DatabaseHelper.SubmitOrderToQueue(cartSnapshot, note);
+            AppState.ClearCart();
+            customerCommentTextBox.Clear();
+            MessageBox.Show($"Order #{queueId} sent to queue!", "Order Placed", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        catch (Exception ex) {
+            MessageBox.Show($"Could not place order: {ex.Message}", "Order Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+    }
+    private void clearCarBtn_Click(object sender, EventArgs e) {
+        AppState.ClearCart();
     }
 }

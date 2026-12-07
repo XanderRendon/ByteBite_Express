@@ -14,12 +14,13 @@ namespace ByteBite_Express
             InitializeComponent();
             middleTabClientScript.Run(ItemDisplayTable, CategoryDisplayLabel);
             leftTabClientScript.Run(CategoryBtnTable);
-            rightTabClientScript.Run(OrderListTable, TotalPriceLabel, TotalPriceValue);
+            rightTabClientScript.Run(OrderListTable, TotalPriceLabel, TotalPriceValue, PurchaseBtn, ClearCartBtn, CustomerCommentTextBox);
         }
         private void SwitchWindow_Click(object sender, EventArgs e)
         {
             Form2 f2 = new Form2();
             f2.Show();
         }
+
     }
 }

@@ -31,15 +31,20 @@ public class LeftTabManagerScript
         CustomFunction.ClearRowControls(MainPanel, 1);
         CustomFunction.ClearColumnControls(SubHeader, 1);
         SetSelectedButtonGroup();
-        if (AppState.SelectedManagerNavValue == 3) {
+        if (AppState.SelectedManagerNavValue == 2) {
+            var panelSection = new OrderQueuePanel(MainWindow, MainPanel, SubHeader);
+            //panelSection.LoadProducts();
+            //DatabaseHelper.AddedItemToDatabase += panelSection.LoadProducts;
+            MainPanel.Controls.Add(panelSection, 0, 1);
+        }
+        else if (AppState.SelectedManagerNavValue == 3) {
             var panelSection = new MenuManagementPanel(MainWindow, MainPanel, SubHeader);
             panelSection.LoadProducts();
             DatabaseHelper.AddedItemToDatabase += panelSection.LoadProducts;
             MainPanel.Controls.Add(panelSection, 0, 1);
         }
     }
-    private void SetSelectedButtonGroup()
-    {
+    private void SetSelectedButtonGroup() {
         if (AppState.SelectedManagerNavValue < 1 || AppState.SelectedManagerNavValue > managerButtons.Length) { return; }
         foreach (TouchTriggerButton btn in managerButtons)
         {

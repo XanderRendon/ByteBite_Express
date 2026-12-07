@@ -37,16 +37,20 @@
             categoryLabel = new Label();
             TabRight = new Panel();
             tableLayoutPanel2 = new TableLayoutPanel();
-            OrderListTable = new CustomFlowPanel();
             label1 = new Label();
+            OrderListTable = new CustomFlowPanel();
+            tableLayoutPanel6 = new TableLayoutPanel();
+            TotalPriceLabel = new Label();
+            TotalPriceValue = new Label();
+            tableLayoutPanel7 = new TableLayoutPanel();
+            ClearCartBtn = new TouchTriggerButton();
+            PurchaseBtn = new TouchTriggerButton();
+            CustomerCommentTextBox = new TextBox();
             tableLayoutPanel4 = new TableLayoutPanel();
             CategoryDisplayLabel = new Label();
             ItemDisplayTable = new CustomFlowPanel();
             panel1 = new Panel();
             SwitchWindow = new Button();
-            tableLayoutPanel6 = new TableLayoutPanel();
-            TotalPriceLabel = new Label();
-            TotalPriceValue = new Label();
             MainBackground.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
@@ -54,9 +58,10 @@
             tableLayoutPanel5.SuspendLayout();
             TabRight.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
+            tableLayoutPanel6.SuspendLayout();
+            tableLayoutPanel7.SuspendLayout();
             tableLayoutPanel4.SuspendLayout();
             panel1.SuspendLayout();
-            tableLayoutPanel6.SuspendLayout();
             SuspendLayout();
             // 
             // MainBackground
@@ -174,27 +179,19 @@
             tableLayoutPanel2.Controls.Add(label1, 0, 0);
             tableLayoutPanel2.Controls.Add(OrderListTable, 0, 1);
             tableLayoutPanel2.Controls.Add(tableLayoutPanel6, 0, 2);
+            tableLayoutPanel2.Controls.Add(tableLayoutPanel7, 0, 4);
+            tableLayoutPanel2.Controls.Add(CustomerCommentTextBox, 0, 3);
             tableLayoutPanel2.Dock = DockStyle.Fill;
             tableLayoutPanel2.Location = new Point(0, 0);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
-            tableLayoutPanel2.RowCount = 4;
+            tableLayoutPanel2.RowCount = 5;
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 60F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
             tableLayoutPanel2.Size = new Size(193, 326);
             tableLayoutPanel2.TabIndex = 0;
-            // 
-            // OrderListTable
-            // 
-            OrderListTable.AutoScroll = true;
-            OrderListTable.Dock = DockStyle.Fill;
-            OrderListTable.FlowDirection = FlowDirection.TopDown;
-            OrderListTable.Location = new Point(3, 246);
-            OrderListTable.Name = "OrderListTable";
-            OrderListTable.Size = new Size(187, 42);
-            OrderListTable.TabIndex = 0;
-            OrderListTable.WrapContents = false;
             // 
             // label1
             // 
@@ -207,6 +204,116 @@
             label1.TabIndex = 1;
             label1.Text = "Order Summary";
             label1.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // OrderListTable
+            // 
+            OrderListTable.AutoScroll = true;
+            OrderListTable.Dock = DockStyle.Fill;
+            OrderListTable.FlowDirection = FlowDirection.TopDown;
+            OrderListTable.Location = new Point(3, 51);
+            OrderListTable.Name = "OrderListTable";
+            OrderListTable.Size = new Size(187, 157);
+            OrderListTable.TabIndex = 0;
+            OrderListTable.WrapContents = false;
+            // 
+            // tableLayoutPanel6
+            // 
+            tableLayoutPanel6.ColumnCount = 2;
+            tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel6.Controls.Add(TotalPriceLabel, 0, 0);
+            tableLayoutPanel6.Controls.Add(TotalPriceValue, 1, 0);
+            tableLayoutPanel6.Dock = DockStyle.Fill;
+            tableLayoutPanel6.Location = new Point(3, 214);
+            tableLayoutPanel6.Name = "tableLayoutPanel6";
+            tableLayoutPanel6.RowCount = 1;
+            tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel6.Size = new Size(187, 26);
+            tableLayoutPanel6.TabIndex = 2;
+            // 
+            // TotalPriceLabel
+            // 
+            TotalPriceLabel.AutoSize = true;
+            TotalPriceLabel.Dock = DockStyle.Fill;
+            TotalPriceLabel.Font = new Font("Bahnschrift SemiBold Condensed", 12F, FontStyle.Bold);
+            TotalPriceLabel.Location = new Point(3, 0);
+            TotalPriceLabel.Name = "TotalPriceLabel";
+            TotalPriceLabel.Size = new Size(87, 26);
+            TotalPriceLabel.TabIndex = 0;
+            TotalPriceLabel.Text = "label2";
+            TotalPriceLabel.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // TotalPriceValue
+            // 
+            TotalPriceValue.AutoSize = true;
+            TotalPriceValue.Dock = DockStyle.Fill;
+            TotalPriceValue.Font = new Font("Bahnschrift SemiBold Condensed", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            TotalPriceValue.Location = new Point(96, 0);
+            TotalPriceValue.Name = "TotalPriceValue";
+            TotalPriceValue.Size = new Size(88, 26);
+            TotalPriceValue.TabIndex = 1;
+            TotalPriceValue.Text = "label2";
+            TotalPriceValue.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // tableLayoutPanel7
+            // 
+            tableLayoutPanel7.ColumnCount = 2;
+            tableLayoutPanel7.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel7.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel7.Controls.Add(ClearCartBtn, 0, 0);
+            tableLayoutPanel7.Controls.Add(PurchaseBtn, 1, 0);
+            tableLayoutPanel7.Dock = DockStyle.Fill;
+            tableLayoutPanel7.Location = new Point(3, 294);
+            tableLayoutPanel7.Name = "tableLayoutPanel7";
+            tableLayoutPanel7.RowCount = 1;
+            tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel7.Size = new Size(187, 29);
+            tableLayoutPanel7.TabIndex = 3;
+            // 
+            // ClearCartBtn
+            // 
+            ClearCartBtn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            ClearCartBtn.BackColor = Color.IndianRed;
+            ClearCartBtn.FlatAppearance.MouseDownBackColor = Color.IndianRed;
+            ClearCartBtn.FlatAppearance.MouseOverBackColor = Color.IndianRed;
+            ClearCartBtn.FlatStyle = FlatStyle.Flat;
+            ClearCartBtn.Font = new Font("Bahnschrift SemiCondensed", 10.2F);
+            ClearCartBtn.ForeColor = SystemColors.ButtonHighlight;
+            ClearCartBtn.Location = new Point(3, 3);
+            ClearCartBtn.Name = "ClearCartBtn";
+            ClearCartBtn.Size = new Size(87, 23);
+            ClearCartBtn.TabIndex = 0;
+            ClearCartBtn.TabStop = false;
+            ClearCartBtn.Text = "CLEAR";
+            ClearCartBtn.UseVisualStyleBackColor = false;
+            // 
+            // PurchaseBtn
+            // 
+            PurchaseBtn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            PurchaseBtn.BackColor = Color.LawnGreen;
+            PurchaseBtn.FlatAppearance.MouseDownBackColor = Color.LawnGreen;
+            PurchaseBtn.FlatAppearance.MouseOverBackColor = Color.LawnGreen;
+            PurchaseBtn.FlatStyle = FlatStyle.Flat;
+            PurchaseBtn.Font = new Font("Bahnschrift SemiCondensed", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            PurchaseBtn.Location = new Point(96, 3);
+            PurchaseBtn.Name = "PurchaseBtn";
+            PurchaseBtn.Size = new Size(88, 23);
+            PurchaseBtn.TabIndex = 1;
+            PurchaseBtn.TabStop = false;
+            PurchaseBtn.Text = "PLACE ORDER";
+            PurchaseBtn.UseVisualStyleBackColor = false;
+            // 
+            // CustomerCommentTextBox
+            // 
+            CustomerCommentTextBox.Dock = DockStyle.Fill;
+            CustomerCommentTextBox.Font = new Font("Bahnschrift SemiCondensed", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            CustomerCommentTextBox.Location = new Point(3, 246);
+            CustomerCommentTextBox.Name = "CustomerCommentTextBox";
+            CustomerCommentTextBox.PlaceholderText = "Add Comment";
+            CustomerCommentTextBox.Size = new Size(187, 28);
+            CustomerCommentTextBox.TabIndex = 4;
             // 
             // tableLayoutPanel4
             // 
@@ -267,46 +374,6 @@
             SwitchWindow.UseVisualStyleBackColor = true;
             SwitchWindow.Click += SwitchWindow_Click;
             // 
-            // tableLayoutPanel6
-            // 
-            tableLayoutPanel6.ColumnCount = 2;
-            tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel6.Controls.Add(TotalPriceLabel, 0, 0);
-            tableLayoutPanel6.Controls.Add(TotalPriceValue, 1, 0);
-            tableLayoutPanel6.Dock = DockStyle.Fill;
-            tableLayoutPanel6.Location = new Point(3, 246);
-            tableLayoutPanel6.Name = "tableLayoutPanel6";
-            tableLayoutPanel6.RowCount = 1;
-            tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel6.Size = new Size(187, 42);
-            tableLayoutPanel6.TabIndex = 2;
-            // 
-            // TotalPriceLabel
-            // 
-            TotalPriceLabel.AutoSize = true;
-            TotalPriceLabel.Dock = DockStyle.Fill;
-            TotalPriceLabel.Font = new Font("Bahnschrift SemiBold Condensed", 12F, FontStyle.Bold);
-            TotalPriceLabel.Location = new Point(3, 0);
-            TotalPriceLabel.Name = "TotalPriceLabel";
-            TotalPriceLabel.Size = new Size(87, 42);
-            TotalPriceLabel.TabIndex = 0;
-            TotalPriceLabel.Text = "label2";
-            TotalPriceLabel.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // TotalPriceValue
-            // 
-            TotalPriceValue.AutoSize = true;
-            TotalPriceValue.Dock = DockStyle.Fill;
-            TotalPriceValue.Font = new Font("Bahnschrift SemiBold Condensed", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            TotalPriceValue.Location = new Point(96, 0);
-            TotalPriceValue.Name = "TotalPriceValue";
-            TotalPriceValue.Size = new Size(88, 42);
-            TotalPriceValue.TabIndex = 1;
-            TotalPriceValue.Text = "label2";
-            TotalPriceValue.TextAlign = ContentAlignment.MiddleRight;
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -325,11 +392,12 @@
             TabRight.ResumeLayout(false);
             tableLayoutPanel2.ResumeLayout(false);
             tableLayoutPanel2.PerformLayout();
+            tableLayoutPanel6.ResumeLayout(false);
+            tableLayoutPanel6.PerformLayout();
+            tableLayoutPanel7.ResumeLayout(false);
             tableLayoutPanel4.ResumeLayout(false);
             tableLayoutPanel4.PerformLayout();
             panel1.ResumeLayout(false);
-            tableLayoutPanel6.ResumeLayout(false);
-            tableLayoutPanel6.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -353,5 +421,9 @@
         private TableLayoutPanel tableLayoutPanel6;
         private Label TotalPriceLabel;
         private Label TotalPriceValue;
+        private TableLayoutPanel tableLayoutPanel7;
+        private TouchTriggerButton ClearCartBtn;
+        private TouchTriggerButton PurchaseBtn;
+        private TextBox CustomerCommentTextBox;
     }
 }

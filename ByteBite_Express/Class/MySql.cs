@@ -1,4 +1,5 @@
 ﻿using MySql.Data.MySqlClient;
+using System.Data;
 
 namespace ByteBite_Express
 {
@@ -116,14 +117,11 @@ namespace ByteBite_Express
             p.image_path
             FROM products p
             LEFT JOIN categories c ON p.category = c.id";
-            if (categoryId.HasValue) {
-                sql += " WHERE p.category = @categoryId";
-            }
+            if (categoryId.HasValue) {sql += " WHERE p.category = @categoryId";}
             sql += " ORDER BY p.id ASC;";
 
             using var cmd = new MySqlCommand(sql, conn);
-            if (categoryId.HasValue)
-            {
+            if (categoryId.HasValue) {
                 cmd.Parameters.AddWithValue("@categoryId", categoryId.Value);
             }
 
@@ -148,7 +146,6 @@ namespace ByteBite_Express
 
                 list.Add(new ProductRowData(id, name, catId, catName, price, stock, available, show_item, imgPath));
             }
-
             return list;
         }
 
@@ -270,6 +267,248 @@ namespace ByteBite_Express
             bool available = reader.GetBoolean("available");
             int stock = reader.IsDBNull(reader.GetOrdinal("stock")) ? 0 : reader.GetInt32("stock");
             return available && stock > 0;
+        }
+
+        public static int SubmitOrderToQueue(int[][] cartItems, string? customerNote)
+        {
+            if (cartItems == null || cartItems.Length == 0)
+                throw new InvalidOperationException("Cannot submit an empty cart.");
+
+            // Consolidate duplicate itemIds if present
+            var mergedQuantities = new Dictionary<int, int>();
+            foreach (var entry in cartItems)
+            {
+                if (entry == null || entry.Length < 2) continue;
+                int itemId = entry[0];
+                int qty = entry[1];
+                if (itemId <= 0 || qty <= 0) continue;
+
+                mergedQuantities[itemId] = mergedQuantities.TryGetValue(itemId, out int current)? current + qty : qty;
+            }
+
+            if (mergedQuantities.Count == 0)
+                throw new InvalidOperationException("No valid items in cart.");
+
+            using var conn = GetConnection();
+            conn.Open();
+
+            using var tx = conn.BeginTransaction(IsolationLevel.ReadCommitted);
+            try {
+                var lineItems = new List<(int ProductId, string Name, decimal UnitPrice, int Quantity, decimal LineTotal)>();
+                decimal orderTotal = 0m;
+                const string selectSql = @"
+                SELECT id, product_name, price, stock, available
+                FROM products
+                WHERE id = @id
+                LIMIT 1
+                FOR UPDATE;";
+
+                foreach (var kvp in mergedQuantities) {
+                    int productId = kvp.Key;
+                    int quantity = kvp.Value;
+
+                    using var selectCmd = new MySqlCommand(selectSql, conn, tx);
+                    selectCmd.Parameters.AddWithValue("@id", productId);
+
+                    using var reader = selectCmd.ExecuteReader();
+                    if (!reader.Read()) throw new InvalidOperationException($"Product ID {productId} was not found.");
+
+                    bool available = reader.GetBoolean("available");
+                    int stock = reader.IsDBNull(reader.GetOrdinal("stock")) ? 0 : reader.GetInt32("stock");
+                    string productName = reader.GetString("product_name");
+                    decimal unitPrice = reader.GetDecimal("price");
+
+                    if (!available || stock < quantity)
+                        throw new InvalidOperationException($"'{productName}' is unavailable or only has {stock} left in stock.");
+
+                    decimal lineTotal = unitPrice * quantity;
+                    orderTotal += lineTotal;
+                    lineItems.Add((productId, productName, unitPrice, quantity, lineTotal));
+                }
+
+                string cleanNote = string.IsNullOrWhiteSpace(customerNote)? string.Empty : customerNote.Trim();
+                if (cleanNote.Length > 500) cleanNote = cleanNote[..500];
+                string orderNumber = $"ORD-{DateTime.Now:yyyyMMdd-HHmmss}-{Random.Shared.Next(100, 999)}";
+
+                const string insertOrderSql = @"
+                INSERT INTO order_queue (order_number, customer_note, total_amount, order_status)
+                VALUES (@order_number, @customer_note, @total_amount, 'PENDING');
+                SELECT LAST_INSERT_ID();";
+
+                int orderQueueId;
+                using (var insertOrderCmd = new MySqlCommand(insertOrderSql, conn, tx)) {
+                    insertOrderCmd.Parameters.AddWithValue("@order_number", orderNumber);
+                    insertOrderCmd.Parameters.AddWithValue("@customer_note", string.IsNullOrEmpty(cleanNote) ? DBNull.Value : cleanNote);
+                    insertOrderCmd.Parameters.AddWithValue("@total_amount", orderTotal);
+                    orderQueueId = Convert.ToInt32(insertOrderCmd.ExecuteScalar());
+                }
+
+                const string insertItemSql = @"
+                INSERT INTO order_queue_items (order_queue_id, product_id, product_name_snapshot, unit_price, quantity, line_total)
+                VALUES (@order_queue_id, @product_id, @product_name_snapshot, @unit_price, @quantity, @line_total);";
+                const string deductStockSql = @"
+                UPDATE products SET stock = stock - @qty, available = CASE WHEN (stock - @qty) <= 0 THEN FALSE ELSE available END
+                WHERE id = @id;";
+
+                foreach (var item in lineItems) {
+                    using var insertItemCmd = new MySqlCommand(insertItemSql, conn, tx);
+                    insertItemCmd.Parameters.AddWithValue("@order_queue_id", orderQueueId);
+                    insertItemCmd.Parameters.AddWithValue("@product_id", item.ProductId);
+                    insertItemCmd.Parameters.AddWithValue("@product_name_snapshot", item.Name);
+                    insertItemCmd.Parameters.AddWithValue("@unit_price", item.UnitPrice);
+                    insertItemCmd.Parameters.AddWithValue("@quantity", item.Quantity);
+                    insertItemCmd.Parameters.AddWithValue("@line_total", item.LineTotal);
+                    insertItemCmd.ExecuteNonQuery();
+                    using var stockCmd = new MySqlCommand(deductStockSql, conn, tx);
+                    stockCmd.Parameters.AddWithValue("@qty", item.Quantity);
+                    stockCmd.Parameters.AddWithValue("@id", item.ProductId);
+                    stockCmd.ExecuteNonQuery();
+                }
+                tx.Commit();
+                return orderQueueId;
+            }
+            catch {
+                tx.Rollback();
+                throw;
+            }
+        }
+
+
+
+
+
+
+// ==================================
+
+    public sealed class OrderQueueItemData
+    {
+        public int Id { get; init; }
+        public int? ProductId { get; init; }
+        public string ProductName { get; init; } = string.Empty;
+        public decimal UnitPrice { get; init; }
+        public int Quantity { get; init; }
+        public decimal LineTotal { get; init; }
+    }
+    public sealed class OrderQueueRowData
+    {
+        public int Id { get; init; }
+        public string OrderNumber { get; init; } = string.Empty;
+        public string? CustomerNote { get; init; }
+        public decimal TotalAmount { get; init; }
+        public string OrderStatus { get; init; } = "PENDING";
+        public DateTime CreatedAt { get; init; }
+        public List<OrderQueueItemData> Items { get; init; } = new();
+    }
+
+    public static List<OrderQueueRowData> FetchOrderQueue()
+    {
+        var orders = new List<OrderQueueRowData>();
+        var ordersById = new Dictionary<int, OrderQueueRowData>();
+        using var conn = GetConnection();
+        conn.Open();
+
+        const string orderSql = @"
+        SELECT id, order_number, customer_note, total_amount, order_status, created_at
+        FROM order_queue
+        ORDER BY created_at ASC, id ASC;";
+        using (var cmd = new MySqlCommand(orderSql, conn))
+        using (var reader = cmd.ExecuteReader())
+        {
+            while (reader.Read()) {
+                var order = new OrderQueueRowData
+                {
+                    Id = reader.GetInt32("id"),
+                    OrderNumber = reader.GetString("order_number"),
+                    CustomerNote = reader.IsDBNull(reader.GetOrdinal("customer_note"))? null : reader.GetString("customer_note"),
+                    TotalAmount = reader.GetDecimal("total_amount"),
+                    OrderStatus = reader.GetString("order_status"),
+                    CreatedAt = reader.GetDateTime("created_at"),
+                };
+                orders.Add(order);
+                ordersById[order.Id] = order;
+            }
+        }
+
+        if (ordersById.Count == 0) return orders;
+        const string itemsSql = @"
+        SELECT id, order_queue_id, product_id, product_name_snapshot, unit_price, quantity, line_total
+        FROM order_queue_items
+        ORDER BY id ASC;";
+        using (var itemCmd = new MySqlCommand(itemsSql, conn))
+        using (var itemReader = itemCmd.ExecuteReader()) {
+            while (itemReader.Read()) {
+                int queueId = itemReader.GetInt32("order_queue_id");
+                if (!ordersById.TryGetValue(queueId, out var order)) continue;
+                order.Items.Add(new OrderQueueItemData {
+                    Id = itemReader.GetInt32("id"),
+                    ProductId = itemReader.IsDBNull(itemReader.GetOrdinal("product_id"))? null : itemReader.GetInt32("product_id"),
+                    ProductName = itemReader.GetString("product_name_snapshot"),
+                    UnitPrice = itemReader.GetDecimal("unit_price"),
+                    Quantity = itemReader.GetInt32("quantity"),
+                    LineTotal = itemReader.GetDecimal("line_total"),
+                });
+            }
+        }
+        return orders;
+    }
+
+    public static bool CompleteOrderToHistory(int queueId) {
+        if (queueId <= 0) return false;
+        using var conn = GetConnection();
+       conn.Open();
+       using var tx = conn.BeginTransaction(IsolationLevel.ReadCommitted);
+       try {
+            const string insertHistorySql = @"
+            INSERT INTO order_history (source_queue_id, order_number, customer_note,
+                total_amount, final_status, ordered_at, completed_at)
+                SELECT q.id, q.order_number, q.customer_note, q.total_amount, 'COMPLETED', q.created_at, NOW()
+                FROM order_queue q WHERE q.id = @queueId;";
+            int affected;
+            using (var insertOrderCmd = new MySqlCommand(insertHistorySql, conn, tx)) {
+                insertOrderCmd.Parameters.AddWithValue("@queueId", queueId);
+                affected = insertOrderCmd.ExecuteNonQuery();
+            }
+            if (affected == 0) {
+                tx.Rollback();
+                return false;
+            }
+            const string insertHistoryItemsSql = @"
+                INSERT INTO order_history_items (order_history_id, product_id, product_name_snapshot,
+                    unit_price, quantity, line_total)
+                SELECT LAST_INSERT_ID(), qi.product_id, qi.product_name_snapshot, qi.unit_price,
+                    qi.quantity, qi.line_total
+                FROM order_queue_items qi
+                WHERE qi.order_queue_id = @queueId;";
+            using (var insertItemsCmd = new MySqlCommand(insertHistoryItemsSql, conn, tx)) {
+                insertItemsCmd.Parameters.AddWithValue("@queueId", queueId);
+                insertItemsCmd.ExecuteNonQuery();
+            }
+            const string deleteQueueSql = @"
+                DELETE FROM order_queue
+                WHERE id = @queueId;";
+            using (var deleteCmd = new MySqlCommand(deleteQueueSql, conn, tx)) {
+                deleteCmd.Parameters.AddWithValue("@queueId", queueId);
+                deleteCmd.ExecuteNonQuery();
+            }
+            tx.Commit();
+            return true;
+        }
+        catch {
+            tx.Rollback();
+            throw;
+        }
+    }
+
+    public static bool RemoveOrderFromQueue(int queueId) {
+        if (queueId <= 0) return false;
+        using var conn = GetConnection();
+        conn.Open();
+        const string deleteSql = @"
+        DELETE FROM order_queue
+        WHERE id = @queueId;";
+        using var cmd = new MySqlCommand(deleteSql, conn);
+            cmd.Parameters.AddWithValue("@queueId", queueId);
+            return cmd.ExecuteNonQuery() > 0;
         }
     }
 }
