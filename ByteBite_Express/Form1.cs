@@ -14,7 +14,7 @@ namespace ByteBite_Express
             InitializeComponent();
             middleTabClientScript.Run(ItemDisplayTable, CategoryDisplayLabel);
             leftTabClientScript.Run(CategoryBtnTable);
-            rightTabClientScript.Run(OrderListTable, TotalPriceLabel, TotalPriceValue, PurchaseBtn, ClearCartBtn, CustomerCommentTextBox);
+            rightTabClientScript.Run(this, OrderListTable, TotalPriceLabel, TotalPriceValue, PurchaseBtn, ModifyOrderBtn, CustomerCommentTextBox);
         }
         private void SwitchWindow_Click(object sender, EventArgs e)
         {

@@ -249,15 +249,30 @@ public class OrderQueuePanel : Panel
         var actionsPanel = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
-            BackColor = Color.Transparent,
+            //BackColor = Color.Transparent,
             RowCount = 1,
-            ColumnCount = 2,
+            ColumnCount = 3,
             Margin = new Padding(2),
         };
         actionsPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        actionsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-        actionsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+        actionsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
+        actionsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
+        actionsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34F));
         table.Controls.Add(actionsPanel, 4, 0);
+
+        var btnDetails = new Button
+        {
+            Text = "Details",
+            Dock = DockStyle.Fill,
+            Margin = new Padding(2),
+            FlatStyle = FlatStyle.Flat,
+            BackColor = Color.FromArgb(217, 155, 130),
+            ForeColor = Color.FromArgb(43, 27, 18),
+            Font = new Font("Bahnschrift SemiCondensed", 8.5F, FontStyle.Bold),
+        };
+        btnDetails.FlatAppearance.BorderSize = 0;
+        btnDetails.Click += (_, _) => OpenOrderDetails(order);
+        actionsPanel.Controls.Add(btnDetails, 0, 0);
 
         var btnComplete = new Button
         {
@@ -270,25 +285,19 @@ public class OrderQueuePanel : Panel
             Font = new Font("Bahnschrift SemiCondensed", 8.5F, FontStyle.Bold),
         };
         btnComplete.FlatAppearance.BorderSize = 0;
-        btnComplete.Click += (_, _) =>
-        {
-            try
-            {
-                if (DatabaseHelper.CompleteOrderToHistory(order.Id))
-                {
+        btnComplete.Click += (_, _) => {
+            try {
+                if (DatabaseHelper.CompleteOrderToHistory(order.Id)) {
                     LoadOrders();
                 }
             }
-            catch (Exception ex)
-            {
+            catch (Exception ex) {
                 MessageBox.Show($"Failed to complete order: {ex.Message}", "Order Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         };
-        actionsPanel.Controls.Add(btnComplete, 0, 0);
-
-        var btnRemove = new Button
-        {
+        actionsPanel.Controls.Add(btnComplete, 1, 0);
+        var btnRemove = new Button {
             Text = "Remove",
             Dock = DockStyle.Fill,
             Margin = new Padding(2),
@@ -298,23 +307,22 @@ public class OrderQueuePanel : Panel
             Font = new Font("Bahnschrift SemiCondensed", 8.5F, FontStyle.Bold),
         };
         btnRemove.FlatAppearance.BorderSize = 0;
-        btnRemove.Click += (_, _) =>
-        {
-            try
-            {
-                if (DatabaseHelper.RemoveOrderFromQueue(order.Id))
-                {
+        btnRemove.Click += (_, _) => {
+            try {
+                if (DatabaseHelper.RemoveOrderFromQueue(order.Id)) {
                     LoadOrders();
                 }
             }
-            catch (Exception ex)
-            {
+            catch (Exception ex) {
                 MessageBox.Show($"Failed to remove order: {ex.Message}", "Order Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         };
-        actionsPanel.Controls.Add(btnRemove, 1, 0);
-
+        actionsPanel.Controls.Add(btnRemove, 2, 0);
         return rowPanel;
+    }
+    private void OpenOrderDetails(DatabaseHelper.OrderQueueRowData order) {
+        using var detailsForm = new OrderDetailsForm(order);
+        detailsForm.ShowDialog(MainWindow ?? FindForm());
     }
 }

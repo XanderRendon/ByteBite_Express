@@ -31,7 +31,13 @@ public class LeftTabManagerScript
         CustomFunction.ClearRowControls(MainPanel, 1);
         CustomFunction.ClearColumnControls(SubHeader, 1);
         SetSelectedButtonGroup();
-        if (AppState.SelectedManagerNavValue == 2) {
+
+        if (AppState.SelectedManagerNavValue == 1) {
+            var panelSection = new DashboardPanel(MainWindow, MainPanel, SubHeader);
+            //panelSection.LoadDashboardData();
+            MainPanel.Controls.Add(panelSection, 0, 1);
+        }
+        else if (AppState.SelectedManagerNavValue == 2) {
             var panelSection = new OrderQueuePanel(MainWindow, MainPanel, SubHeader);
             //panelSection.LoadProducts();
             //DatabaseHelper.AddedItemToDatabase += panelSection.LoadProducts;
@@ -41,6 +47,13 @@ public class LeftTabManagerScript
             var panelSection = new MenuManagementPanel(MainWindow, MainPanel, SubHeader);
             panelSection.LoadProducts();
             DatabaseHelper.AddedItemToDatabase += panelSection.LoadProducts;
+            MainPanel.Controls.Add(panelSection, 0, 1);
+        }
+        else if (AppState.SelectedManagerNavValue == 4)
+        {
+            var panelSection = new OrderHistoryPanel(MainWindow, MainPanel, SubHeader);
+            //panelSection.LoadOrders();
+            //DatabaseHelper.AddedOrderToDatabase += panelSection.LoadOrders;
             MainPanel.Controls.Add(panelSection, 0, 1);
         }
     }

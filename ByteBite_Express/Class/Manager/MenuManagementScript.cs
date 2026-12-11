@@ -131,6 +131,7 @@ public class MenuManagementPanel: Panel
         };
         ItemListContainer.SizeChanged += (s, e) => CustomFunction.UpdateRowWidths(ItemListContainer);
         mainTable.Controls.Add(ItemListContainer, 0, 1);
+        LoadProducts();
     }
     private void OpenCategoryPanel() {
         var window = new ModifyCategoriesPanel();

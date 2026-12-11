@@ -13,6 +13,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="Class\Manager\OrderHistoryScript.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Update="Class\Manager\OrderQueueScript.cs">
       <SubType>Component</SubType>
     </Compile>

@@ -7,22 +7,24 @@ using static ByteBite_Express.DatabaseHelper;
 
 public class RightTabClientScript
 {
+    private Form mainWindow = new Form();
     private CustomFlowPanel orderListTable = new CustomFlowPanel();
     private Label totalPriceLabel = new Label();
     private Label totalPriceValue = new Label();
     private TouchTriggerButton purchaseBtn = new TouchTriggerButton();
-    private TouchTriggerButton clearCartBtn = new TouchTriggerButton();
+    private CustomButton modifyOrderCartBtn = new CustomButton();
     private TextBox customerCommentTextBox = new TextBox();
-    public void Run(CustomFlowPanel orderListTable, Label totalPriceLabel, Label totalPriceValue, TouchTriggerButton purchaseBtn, TouchTriggerButton clearCartBtn, TextBox customerCommentTextBox) {
+    public void Run(Form mainWindow, CustomFlowPanel orderListTable, Label totalPriceLabel, Label totalPriceValue, TouchTriggerButton purchaseBtn, CustomButton modifyOrderCartBtn, TextBox customerCommentTextBox) {
+        this.mainWindow = mainWindow;
         this.orderListTable = orderListTable;
         this.totalPriceLabel = totalPriceLabel;
         this.totalPriceValue = totalPriceValue;
         this.purchaseBtn = purchaseBtn;
-        this.clearCartBtn = clearCartBtn;
+        this.modifyOrderCartBtn = modifyOrderCartBtn;
         this.customerCommentTextBox = customerCommentTextBox;
         orderListTable.SizeChanged += (s, e) => CustomFunction.UpdateRowWidths(orderListTable);
         purchaseBtn.Click += OnPlaceOrder_Click;
-        clearCartBtn.Click += clearCarBtn_Click;
+        modifyOrderCartBtn.Click += ModifyOrderCartBtn_Click;
         AppState.CartChanged += RefreshCartList;
     }
 
@@ -101,7 +103,10 @@ public class RightTabClientScript
             MessageBox.Show($"Could not place order: {ex.Message}", "Order Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
-    private void clearCarBtn_Click(object sender, EventArgs e) {
-        AppState.ClearCart();
+    private void ModifyOrderCartBtn_Click(object sender, EventArgs e) {
+        using var modal = new ModifyOrderModal(taxRate: 0.08);
+        if (modal.ShowDialog(mainWindow.FindForm()) == DialogResult.OK) {
+            RefreshCartList();
+        }
     }
 }

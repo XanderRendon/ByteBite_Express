@@ -43,8 +43,8 @@
             TotalPriceLabel = new Label();
             TotalPriceValue = new Label();
             tableLayoutPanel7 = new TableLayoutPanel();
-            ClearCartBtn = new TouchTriggerButton();
             PurchaseBtn = new TouchTriggerButton();
+            ModifyOrderBtn = new CustomButton();
             CustomerCommentTextBox = new TextBox();
             tableLayoutPanel4 = new TableLayoutPanel();
             CategoryDisplayLabel = new Label();
@@ -261,8 +261,8 @@
             tableLayoutPanel7.ColumnCount = 2;
             tableLayoutPanel7.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel7.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel7.Controls.Add(ClearCartBtn, 0, 0);
             tableLayoutPanel7.Controls.Add(PurchaseBtn, 1, 0);
+            tableLayoutPanel7.Controls.Add(ModifyOrderBtn, 0, 0);
             tableLayoutPanel7.Dock = DockStyle.Fill;
             tableLayoutPanel7.Location = new Point(3, 294);
             tableLayoutPanel7.Name = "tableLayoutPanel7";
@@ -271,23 +271,6 @@
             tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableLayoutPanel7.Size = new Size(187, 29);
             tableLayoutPanel7.TabIndex = 3;
-            // 
-            // ClearCartBtn
-            // 
-            ClearCartBtn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            ClearCartBtn.BackColor = Color.IndianRed;
-            ClearCartBtn.FlatAppearance.MouseDownBackColor = Color.IndianRed;
-            ClearCartBtn.FlatAppearance.MouseOverBackColor = Color.IndianRed;
-            ClearCartBtn.FlatStyle = FlatStyle.Flat;
-            ClearCartBtn.Font = new Font("Bahnschrift SemiCondensed", 10.2F);
-            ClearCartBtn.ForeColor = SystemColors.ButtonHighlight;
-            ClearCartBtn.Location = new Point(3, 3);
-            ClearCartBtn.Name = "ClearCartBtn";
-            ClearCartBtn.Size = new Size(87, 23);
-            ClearCartBtn.TabIndex = 0;
-            ClearCartBtn.TabStop = false;
-            ClearCartBtn.Text = "CLEAR";
-            ClearCartBtn.UseVisualStyleBackColor = false;
             // 
             // PurchaseBtn
             // 
@@ -304,6 +287,26 @@
             PurchaseBtn.TabStop = false;
             PurchaseBtn.Text = "PLACE ORDER";
             PurchaseBtn.UseVisualStyleBackColor = false;
+            // 
+            // ModifyOrderBtn
+            // 
+            ModifyOrderBtn.BackColor = Color.Transparent;
+            ModifyOrderBtn.BackgroundColor = Color.Transparent;
+            ModifyOrderBtn.BorderColor = Color.FromArgb(244, 239, 226);
+            ModifyOrderBtn.BorderRadius = 10;
+            ModifyOrderBtn.BorderSize = 2;
+            ModifyOrderBtn.Dock = DockStyle.Fill;
+            ModifyOrderBtn.FlatAppearance.BorderSize = 0;
+            ModifyOrderBtn.FlatStyle = FlatStyle.Flat;
+            ModifyOrderBtn.Font = new Font("Bahnschrift SemiCondensed", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            ModifyOrderBtn.ForeColor = Color.FromArgb(244, 239, 226);
+            ModifyOrderBtn.Location = new Point(3, 3);
+            ModifyOrderBtn.Name = "ModifyOrderBtn";
+            ModifyOrderBtn.Size = new Size(87, 23);
+            ModifyOrderBtn.TabIndex = 2;
+            ModifyOrderBtn.Text = "Modify Order";
+            ModifyOrderBtn.TextColor = Color.FromArgb(244, 239, 226);
+            ModifyOrderBtn.UseVisualStyleBackColor = false;
             // 
             // CustomerCommentTextBox
             // 
@@ -422,8 +425,8 @@
         private Label TotalPriceLabel;
         private Label TotalPriceValue;
         private TableLayoutPanel tableLayoutPanel7;
-        private TouchTriggerButton ClearCartBtn;
         private TouchTriggerButton PurchaseBtn;
         private TextBox CustomerCommentTextBox;
+        private CustomButton ModifyOrderBtn;
     }
 }
