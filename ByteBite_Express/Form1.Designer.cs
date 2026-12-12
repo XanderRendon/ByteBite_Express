@@ -39,18 +39,25 @@
             tableLayoutPanel2 = new TableLayoutPanel();
             label1 = new Label();
             OrderListTable = new CustomFlowPanel();
+            tableLayoutPanel7 = new TableLayoutPanel();
+            PlaceOrderBtn = new CustomButton();
+            ModifyOrderBtn = new CustomButton();
+            CustomerCommentBox = new ByteBite_Express.Class.CustomCommentBox();
             tableLayoutPanel6 = new TableLayoutPanel();
             TotalPriceLabel = new Label();
             TotalPriceValue = new Label();
-            tableLayoutPanel7 = new TableLayoutPanel();
-            PurchaseBtn = new TouchTriggerButton();
-            ModifyOrderBtn = new CustomButton();
-            CustomerCommentTextBox = new TextBox();
+            tableLayoutPanel9 = new TableLayoutPanel();
+            label3 = new Label();
+            TaxRateLabel = new Label();
+            SubtotalValue = new Label();
+            TaxtRateValue = new Label();
             tableLayoutPanel4 = new TableLayoutPanel();
             CategoryDisplayLabel = new Label();
             ItemDisplayTable = new CustomFlowPanel();
             panel1 = new Panel();
-            SwitchWindow = new Button();
+            tableLayoutPanel8 = new TableLayoutPanel();
+            label2 = new Label();
+            logo = new PictureBox();
             MainBackground.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
@@ -58,10 +65,13 @@
             tableLayoutPanel5.SuspendLayout();
             TabRight.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
-            tableLayoutPanel6.SuspendLayout();
             tableLayoutPanel7.SuspendLayout();
+            tableLayoutPanel6.SuspendLayout();
+            tableLayoutPanel9.SuspendLayout();
             tableLayoutPanel4.SuspendLayout();
             panel1.SuspendLayout();
+            tableLayoutPanel8.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)logo).BeginInit();
             SuspendLayout();
             // 
             // MainBackground
@@ -84,8 +94,8 @@
             tableLayoutPanel1.Location = new Point(0, 0);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 2;
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 75F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 80F));
             tableLayoutPanel1.Size = new Size(800, 450);
             tableLayoutPanel1.TabIndex = 4;
             // 
@@ -99,11 +109,11 @@
             tableLayoutPanel3.Controls.Add(TabRight, 2, 0);
             tableLayoutPanel3.Controls.Add(tableLayoutPanel4, 1, 0);
             tableLayoutPanel3.Dock = DockStyle.Fill;
-            tableLayoutPanel3.Location = new Point(3, 115);
+            tableLayoutPanel3.Location = new Point(3, 93);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
             tableLayoutPanel3.RowCount = 1;
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel3.Size = new Size(794, 332);
+            tableLayoutPanel3.Size = new Size(794, 354);
             tableLayoutPanel3.TabIndex = 0;
             // 
             // TabLeft
@@ -113,7 +123,7 @@
             TabLeft.Dock = DockStyle.Fill;
             TabLeft.Location = new Point(3, 3);
             TabLeft.Name = "TabLeft";
-            TabLeft.Size = new Size(192, 326);
+            TabLeft.Size = new Size(192, 348);
             TabLeft.TabIndex = 1;
             // 
             // tableLayoutPanel5
@@ -129,7 +139,7 @@
             tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
             tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 70F));
             tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
-            tableLayoutPanel5.Size = new Size(192, 326);
+            tableLayoutPanel5.Size = new Size(192, 348);
             tableLayoutPanel5.TabIndex = 8;
             // 
             // CategoryBtnTable
@@ -137,7 +147,7 @@
             CategoryBtnTable.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             CategoryBtnTable.ColumnCount = 1;
             CategoryBtnTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            CategoryBtnTable.Location = new Point(3, 51);
+            CategoryBtnTable.Location = new Point(3, 55);
             CategoryBtnTable.Name = "CategoryBtnTable";
             CategoryBtnTable.RowCount = 6;
             CategoryBtnTable.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
@@ -146,7 +156,7 @@
             CategoryBtnTable.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
             CategoryBtnTable.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
             CategoryBtnTable.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
-            CategoryBtnTable.Size = new Size(186, 222);
+            CategoryBtnTable.Size = new Size(186, 237);
             CategoryBtnTable.TabIndex = 7;
             // 
             // categoryLabel
@@ -157,7 +167,7 @@
             categoryLabel.ForeColor = Color.FromArgb(100, 36, 29);
             categoryLabel.Location = new Point(3, 0);
             categoryLabel.Name = "categoryLabel";
-            categoryLabel.Size = new Size(186, 48);
+            categoryLabel.Size = new Size(186, 52);
             categoryLabel.TabIndex = 0;
             categoryLabel.Text = "Categories";
             categoryLabel.TextAlign = ContentAlignment.MiddleLeft;
@@ -165,11 +175,11 @@
             // TabRight
             // 
             TabRight.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            TabRight.BackColor = Color.FromArgb(154, 171, 145);
+            TabRight.BackColor = Color.FromArgb(202, 214, 202);
             TabRight.Controls.Add(tableLayoutPanel2);
             TabRight.Location = new Point(598, 3);
             TabRight.Name = "TabRight";
-            TabRight.Size = new Size(193, 326);
+            TabRight.Size = new Size(193, 348);
             TabRight.TabIndex = 2;
             // 
             // tableLayoutPanel2
@@ -178,19 +188,21 @@
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             tableLayoutPanel2.Controls.Add(label1, 0, 0);
             tableLayoutPanel2.Controls.Add(OrderListTable, 0, 1);
-            tableLayoutPanel2.Controls.Add(tableLayoutPanel6, 0, 2);
-            tableLayoutPanel2.Controls.Add(tableLayoutPanel7, 0, 4);
-            tableLayoutPanel2.Controls.Add(CustomerCommentTextBox, 0, 3);
+            tableLayoutPanel2.Controls.Add(tableLayoutPanel7, 0, 5);
+            tableLayoutPanel2.Controls.Add(CustomerCommentBox, 0, 4);
+            tableLayoutPanel2.Controls.Add(tableLayoutPanel6, 0, 3);
+            tableLayoutPanel2.Controls.Add(tableLayoutPanel9, 0, 2);
             tableLayoutPanel2.Dock = DockStyle.Fill;
             tableLayoutPanel2.Location = new Point(0, 0);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
-            tableLayoutPanel2.RowCount = 5;
+            tableLayoutPanel2.RowCount = 6;
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 35F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
-            tableLayoutPanel2.Size = new Size(193, 326);
+            tableLayoutPanel2.Size = new Size(193, 348);
             tableLayoutPanel2.TabIndex = 0;
             // 
             // label1
@@ -198,9 +210,10 @@
             label1.AutoSize = true;
             label1.Dock = DockStyle.Fill;
             label1.Font = new Font("Bahnschrift SemiCondensed", 13F, FontStyle.Bold);
+            label1.ForeColor = Color.FromArgb(68, 86, 70);
             label1.Location = new Point(3, 0);
             label1.Name = "label1";
-            label1.Size = new Size(187, 48);
+            label1.Size = new Size(187, 52);
             label1.TabIndex = 1;
             label1.Text = "Order Summary";
             label1.TextAlign = ContentAlignment.MiddleLeft;
@@ -210,11 +223,82 @@
             OrderListTable.AutoScroll = true;
             OrderListTable.Dock = DockStyle.Fill;
             OrderListTable.FlowDirection = FlowDirection.TopDown;
-            OrderListTable.Location = new Point(3, 51);
+            OrderListTable.Location = new Point(3, 55);
             OrderListTable.Name = "OrderListTable";
-            OrderListTable.Size = new Size(187, 157);
+            OrderListTable.Size = new Size(187, 115);
             OrderListTable.TabIndex = 0;
             OrderListTable.WrapContents = false;
+            // 
+            // tableLayoutPanel7
+            // 
+            tableLayoutPanel7.ColumnCount = 2;
+            tableLayoutPanel7.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel7.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel7.Controls.Add(PlaceOrderBtn, 1, 0);
+            tableLayoutPanel7.Controls.Add(ModifyOrderBtn, 0, 0);
+            tableLayoutPanel7.Dock = DockStyle.Fill;
+            tableLayoutPanel7.Location = new Point(3, 314);
+            tableLayoutPanel7.Name = "tableLayoutPanel7";
+            tableLayoutPanel7.RowCount = 1;
+            tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel7.Size = new Size(187, 31);
+            tableLayoutPanel7.TabIndex = 3;
+            // 
+            // PlaceOrderBtn
+            // 
+            PlaceOrderBtn.BackColor = Color.FromArgb(126, 59, 40);
+            PlaceOrderBtn.BackgroundColor = Color.FromArgb(126, 59, 40);
+            PlaceOrderBtn.BorderRadius = 10;
+            PlaceOrderBtn.Dock = DockStyle.Fill;
+            PlaceOrderBtn.FlatAppearance.BorderSize = 0;
+            PlaceOrderBtn.FlatStyle = FlatStyle.Flat;
+            PlaceOrderBtn.Font = new Font("Bahnschrift SemiCondensed", 10.2F);
+            PlaceOrderBtn.ForeColor = Color.FromArgb(250, 246, 238);
+            PlaceOrderBtn.Location = new Point(96, 3);
+            PlaceOrderBtn.Name = "PlaceOrderBtn";
+            PlaceOrderBtn.Size = new Size(88, 25);
+            PlaceOrderBtn.TabIndex = 3;
+            PlaceOrderBtn.Text = "PLACE ORDER ->";
+            PlaceOrderBtn.TextColor = Color.FromArgb(250, 246, 238);
+            PlaceOrderBtn.UseVisualStyleBackColor = false;
+            // 
+            // ModifyOrderBtn
+            // 
+            ModifyOrderBtn.BackColor = Color.Transparent;
+            ModifyOrderBtn.BackgroundColor = Color.Transparent;
+            ModifyOrderBtn.BorderColor = Color.FromArgb(68, 86, 70);
+            ModifyOrderBtn.BorderRadius = 10;
+            ModifyOrderBtn.BorderSize = 2;
+            ModifyOrderBtn.Dock = DockStyle.Fill;
+            ModifyOrderBtn.FlatAppearance.BorderSize = 0;
+            ModifyOrderBtn.FlatStyle = FlatStyle.Flat;
+            ModifyOrderBtn.Font = new Font("Bahnschrift SemiCondensed", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            ModifyOrderBtn.ForeColor = Color.FromArgb(68, 86, 70);
+            ModifyOrderBtn.Location = new Point(3, 3);
+            ModifyOrderBtn.Name = "ModifyOrderBtn";
+            ModifyOrderBtn.Size = new Size(87, 25);
+            ModifyOrderBtn.TabIndex = 2;
+            ModifyOrderBtn.Text = "Modify Order";
+            ModifyOrderBtn.TextColor = Color.FromArgb(68, 86, 70);
+            ModifyOrderBtn.UseVisualStyleBackColor = false;
+            // 
+            // CustomerCommentBox
+            // 
+            CustomerCommentBox.BackColor = Color.FromArgb(230, 240, 230);
+            CustomerCommentBox.BorderColor = Color.FromArgb(68, 86, 70);
+            CustomerCommentBox.BorderFocusColor = Color.FromArgb(100, 150, 120);
+            CustomerCommentBox.BorderRadius = 5;
+            CustomerCommentBox.Dock = DockStyle.Fill;
+            CustomerCommentBox.Font = new Font("Bahnschrift SemiCondensed", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            CustomerCommentBox.ForeColor = Color.FromArgb(68, 86, 70);
+            CustomerCommentBox.Location = new Point(3, 262);
+            CustomerCommentBox.Multiline = true;
+            CustomerCommentBox.Name = "CustomerCommentBox";
+            CustomerCommentBox.Padding = new Padding(7);
+            CustomerCommentBox.PlaceholderText = "Add Comment";
+            CustomerCommentBox.Size = new Size(187, 46);
+            CustomerCommentBox.TabIndex = 0;
             // 
             // tableLayoutPanel6
             // 
@@ -224,12 +308,12 @@
             tableLayoutPanel6.Controls.Add(TotalPriceLabel, 0, 0);
             tableLayoutPanel6.Controls.Add(TotalPriceValue, 1, 0);
             tableLayoutPanel6.Dock = DockStyle.Fill;
-            tableLayoutPanel6.Location = new Point(3, 214);
+            tableLayoutPanel6.Location = new Point(3, 228);
             tableLayoutPanel6.Name = "tableLayoutPanel6";
             tableLayoutPanel6.RowCount = 1;
             tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel6.Size = new Size(187, 26);
+            tableLayoutPanel6.Size = new Size(187, 28);
             tableLayoutPanel6.TabIndex = 2;
             // 
             // TotalPriceLabel
@@ -239,7 +323,7 @@
             TotalPriceLabel.Font = new Font("Bahnschrift SemiBold Condensed", 12F, FontStyle.Bold);
             TotalPriceLabel.Location = new Point(3, 0);
             TotalPriceLabel.Name = "TotalPriceLabel";
-            TotalPriceLabel.Size = new Size(87, 26);
+            TotalPriceLabel.Size = new Size(87, 28);
             TotalPriceLabel.TabIndex = 0;
             TotalPriceLabel.Text = "label2";
             TotalPriceLabel.TextAlign = ContentAlignment.MiddleLeft;
@@ -251,72 +335,78 @@
             TotalPriceValue.Font = new Font("Bahnschrift SemiBold Condensed", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             TotalPriceValue.Location = new Point(96, 0);
             TotalPriceValue.Name = "TotalPriceValue";
-            TotalPriceValue.Size = new Size(88, 26);
+            TotalPriceValue.Size = new Size(88, 28);
             TotalPriceValue.TabIndex = 1;
             TotalPriceValue.Text = "label2";
             TotalPriceValue.TextAlign = ContentAlignment.MiddleRight;
             // 
-            // tableLayoutPanel7
+            // tableLayoutPanel9
             // 
-            tableLayoutPanel7.ColumnCount = 2;
-            tableLayoutPanel7.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel7.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel7.Controls.Add(PurchaseBtn, 1, 0);
-            tableLayoutPanel7.Controls.Add(ModifyOrderBtn, 0, 0);
-            tableLayoutPanel7.Dock = DockStyle.Fill;
-            tableLayoutPanel7.Location = new Point(3, 294);
-            tableLayoutPanel7.Name = "tableLayoutPanel7";
-            tableLayoutPanel7.RowCount = 1;
-            tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel7.Size = new Size(187, 29);
-            tableLayoutPanel7.TabIndex = 3;
+            tableLayoutPanel9.ColumnCount = 2;
+            tableLayoutPanel9.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel9.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel9.Controls.Add(label3, 0, 0);
+            tableLayoutPanel9.Controls.Add(TaxRateLabel, 0, 1);
+            tableLayoutPanel9.Controls.Add(SubtotalValue, 1, 0);
+            tableLayoutPanel9.Controls.Add(TaxtRateValue, 1, 1);
+            tableLayoutPanel9.Dock = DockStyle.Fill;
+            tableLayoutPanel9.Location = new Point(3, 176);
+            tableLayoutPanel9.Name = "tableLayoutPanel9";
+            tableLayoutPanel9.Padding = new Padding(0, 5, 0, 5);
+            tableLayoutPanel9.RowCount = 2;
+            tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel9.Size = new Size(187, 46);
+            tableLayoutPanel9.TabIndex = 4;
+            tableLayoutPanel9.Paint += tableLayoutPanel6_Paint;
             // 
-            // PurchaseBtn
+            // label3
             // 
-            PurchaseBtn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            PurchaseBtn.BackColor = Color.LawnGreen;
-            PurchaseBtn.FlatAppearance.MouseDownBackColor = Color.LawnGreen;
-            PurchaseBtn.FlatAppearance.MouseOverBackColor = Color.LawnGreen;
-            PurchaseBtn.FlatStyle = FlatStyle.Flat;
-            PurchaseBtn.Font = new Font("Bahnschrift SemiCondensed", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            PurchaseBtn.Location = new Point(96, 3);
-            PurchaseBtn.Name = "PurchaseBtn";
-            PurchaseBtn.Size = new Size(88, 23);
-            PurchaseBtn.TabIndex = 1;
-            PurchaseBtn.TabStop = false;
-            PurchaseBtn.Text = "PLACE ORDER";
-            PurchaseBtn.UseVisualStyleBackColor = false;
+            label3.AutoSize = true;
+            label3.Dock = DockStyle.Fill;
+            label3.Font = new Font("Bahnschrift SemiCondensed", 10F);
+            label3.Location = new Point(3, 5);
+            label3.Name = "label3";
+            label3.Size = new Size(87, 18);
+            label3.TabIndex = 0;
+            label3.Text = "Subtotal:";
+            label3.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // ModifyOrderBtn
+            // TaxRateLabel
             // 
-            ModifyOrderBtn.BackColor = Color.Transparent;
-            ModifyOrderBtn.BackgroundColor = Color.Transparent;
-            ModifyOrderBtn.BorderColor = Color.FromArgb(244, 239, 226);
-            ModifyOrderBtn.BorderRadius = 10;
-            ModifyOrderBtn.BorderSize = 2;
-            ModifyOrderBtn.Dock = DockStyle.Fill;
-            ModifyOrderBtn.FlatAppearance.BorderSize = 0;
-            ModifyOrderBtn.FlatStyle = FlatStyle.Flat;
-            ModifyOrderBtn.Font = new Font("Bahnschrift SemiCondensed", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            ModifyOrderBtn.ForeColor = Color.FromArgb(244, 239, 226);
-            ModifyOrderBtn.Location = new Point(3, 3);
-            ModifyOrderBtn.Name = "ModifyOrderBtn";
-            ModifyOrderBtn.Size = new Size(87, 23);
-            ModifyOrderBtn.TabIndex = 2;
-            ModifyOrderBtn.Text = "Modify Order";
-            ModifyOrderBtn.TextColor = Color.FromArgb(244, 239, 226);
-            ModifyOrderBtn.UseVisualStyleBackColor = false;
+            TaxRateLabel.AutoSize = true;
+            TaxRateLabel.Dock = DockStyle.Fill;
+            TaxRateLabel.Font = new Font("Bahnschrift SemiCondensed", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            TaxRateLabel.Location = new Point(3, 23);
+            TaxRateLabel.Name = "TaxRateLabel";
+            TaxRateLabel.Size = new Size(87, 18);
+            TaxRateLabel.TabIndex = 1;
+            TaxRateLabel.Text = "label4";
+            TaxRateLabel.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // CustomerCommentTextBox
+            // SubtotalValue
             // 
-            CustomerCommentTextBox.Dock = DockStyle.Fill;
-            CustomerCommentTextBox.Font = new Font("Bahnschrift SemiCondensed", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            CustomerCommentTextBox.Location = new Point(3, 246);
-            CustomerCommentTextBox.Name = "CustomerCommentTextBox";
-            CustomerCommentTextBox.PlaceholderText = "Add Comment";
-            CustomerCommentTextBox.Size = new Size(187, 28);
-            CustomerCommentTextBox.TabIndex = 4;
+            SubtotalValue.AutoSize = true;
+            SubtotalValue.Dock = DockStyle.Fill;
+            SubtotalValue.Font = new Font("Bahnschrift SemiCondensed", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            SubtotalValue.Location = new Point(96, 5);
+            SubtotalValue.Name = "SubtotalValue";
+            SubtotalValue.Size = new Size(88, 18);
+            SubtotalValue.TabIndex = 2;
+            SubtotalValue.Text = "label4";
+            SubtotalValue.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // TaxtRateValue
+            // 
+            TaxtRateValue.AutoSize = true;
+            TaxtRateValue.Dock = DockStyle.Fill;
+            TaxtRateValue.Font = new Font("Bahnschrift SemiCondensed", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            TaxtRateValue.Location = new Point(96, 23);
+            TaxtRateValue.Name = "TaxtRateValue";
+            TaxtRateValue.Size = new Size(88, 18);
+            TaxtRateValue.TabIndex = 3;
+            TaxtRateValue.Text = "label4";
+            TaxtRateValue.TextAlign = ContentAlignment.MiddleRight;
             // 
             // tableLayoutPanel4
             // 
@@ -331,7 +421,7 @@
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 70F));
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
-            tableLayoutPanel4.Size = new Size(391, 326);
+            tableLayoutPanel4.Size = new Size(391, 348);
             tableLayoutPanel4.TabIndex = 3;
             // 
             // CategoryDisplayLabel
@@ -342,7 +432,7 @@
             CategoryDisplayLabel.ForeColor = Color.FromArgb(100, 36, 29);
             CategoryDisplayLabel.Location = new Point(3, 0);
             CategoryDisplayLabel.Name = "CategoryDisplayLabel";
-            CategoryDisplayLabel.Size = new Size(385, 48);
+            CategoryDisplayLabel.Size = new Size(385, 52);
             CategoryDisplayLabel.TabIndex = 3;
             CategoryDisplayLabel.Text = "label2";
             // 
@@ -351,31 +441,63 @@
             ItemDisplayTable.AutoScroll = true;
             ItemDisplayTable.Dock = DockStyle.Fill;
             ItemDisplayTable.FlowDirection = FlowDirection.TopDown;
-            ItemDisplayTable.Location = new Point(3, 51);
+            ItemDisplayTable.Location = new Point(3, 55);
             ItemDisplayTable.Name = "ItemDisplayTable";
-            ItemDisplayTable.Size = new Size(385, 222);
+            ItemDisplayTable.Size = new Size(385, 237);
             ItemDisplayTable.TabIndex = 4;
             ItemDisplayTable.WrapContents = false;
             // 
             // panel1
             // 
             panel1.BackColor = Color.FromArgb(250, 246, 238);
-            panel1.Controls.Add(SwitchWindow);
+            panel1.Controls.Add(tableLayoutPanel8);
             panel1.Dock = DockStyle.Fill;
             panel1.Location = new Point(3, 3);
             panel1.Name = "panel1";
-            panel1.Size = new Size(794, 106);
+            panel1.Size = new Size(794, 84);
             panel1.TabIndex = 1;
             // 
-            // SwitchWindow
+            // tableLayoutPanel8
             // 
-            SwitchWindow.Location = new Point(703, -3);
-            SwitchWindow.Name = "SwitchWindow";
-            SwitchWindow.Size = new Size(94, 29);
-            SwitchWindow.TabIndex = 0;
-            SwitchWindow.Text = "switch";
-            SwitchWindow.UseVisualStyleBackColor = true;
-            SwitchWindow.Click += SwitchWindow_Click;
+            tableLayoutPanel8.ColumnCount = 2;
+            tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel8.Controls.Add(label2, 1, 1);
+            tableLayoutPanel8.Controls.Add(logo, 0, 1);
+            tableLayoutPanel8.Dock = DockStyle.Fill;
+            tableLayoutPanel8.Location = new Point(0, 0);
+            tableLayoutPanel8.Name = "tableLayoutPanel8";
+            tableLayoutPanel8.RowCount = 3;
+            tableLayoutPanel8.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
+            tableLayoutPanel8.RowStyles.Add(new RowStyle(SizeType.Percent, 60F));
+            tableLayoutPanel8.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
+            tableLayoutPanel8.Size = new Size(794, 84);
+            tableLayoutPanel8.TabIndex = 0;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Dock = DockStyle.Left;
+            label2.Font = new Font("Bahnschrift SemiCondensed", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.FromArgb(100, 36, 29);
+            label2.ImageAlign = ContentAlignment.MiddleLeft;
+            label2.Location = new Point(400, 16);
+            label2.Name = "label2";
+            label2.Size = new Size(187, 50);
+            label2.TabIndex = 1;
+            label2.Text = "CounterFlow";
+            label2.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // logo
+            // 
+            logo.Dock = DockStyle.Right;
+            logo.Image = Properties.Resources.Frame_8;
+            logo.Location = new Point(289, 19);
+            logo.Name = "logo";
+            logo.Size = new Size(105, 44);
+            logo.SizeMode = PictureBoxSizeMode.Zoom;
+            logo.TabIndex = 0;
+            logo.TabStop = false;
             // 
             // Form1
             // 
@@ -395,12 +517,17 @@
             TabRight.ResumeLayout(false);
             tableLayoutPanel2.ResumeLayout(false);
             tableLayoutPanel2.PerformLayout();
+            tableLayoutPanel7.ResumeLayout(false);
             tableLayoutPanel6.ResumeLayout(false);
             tableLayoutPanel6.PerformLayout();
-            tableLayoutPanel7.ResumeLayout(false);
+            tableLayoutPanel9.ResumeLayout(false);
+            tableLayoutPanel9.PerformLayout();
             tableLayoutPanel4.ResumeLayout(false);
             tableLayoutPanel4.PerformLayout();
             panel1.ResumeLayout(false);
+            tableLayoutPanel8.ResumeLayout(false);
+            tableLayoutPanel8.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)logo).EndInit();
             ResumeLayout(false);
         }
 
@@ -415,7 +542,6 @@
         private TableLayoutPanel tableLayoutPanel3;
         private TableLayoutPanel tableLayoutPanel4;
         private Panel panel1;
-        private Button SwitchWindow;
         private CustomFlowPanel ItemDisplayTable;
         private TableLayoutPanel tableLayoutPanel2;
         private CustomFlowPanel OrderListTable;
@@ -425,8 +551,16 @@
         private Label TotalPriceLabel;
         private Label TotalPriceValue;
         private TableLayoutPanel tableLayoutPanel7;
-        private TouchTriggerButton PurchaseBtn;
-        private TextBox CustomerCommentTextBox;
         private CustomButton ModifyOrderBtn;
+        private PictureBox logo;
+        private Label label2;
+        private TableLayoutPanel tableLayoutPanel8;
+        private CustomButton PlaceOrderBtn;
+        private Class.CustomCommentBox CustomerCommentBox;
+        private TableLayoutPanel tableLayoutPanel9;
+        private Label label3;
+        private Label TaxRateLabel;
+        private Label SubtotalValue;
+        private Label TaxtRateValue;
     }
 }

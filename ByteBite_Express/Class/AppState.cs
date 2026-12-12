@@ -1,4 +1,5 @@
 ﻿public static class AppState {
+    private static double _taxtRateValue = 0.08;
     private static int _selectedCategoryValue = 1;
     private static int _selectedManagerNavValue = 1;
     private static int[] _selectedItem = new[] { 0, 0 };
@@ -7,6 +8,15 @@
     public static event Action? SelectedManagerNavChanged;
     public static event Action? SelectedItemChanged;
     public static event Action? CartChanged;
+
+    public static double TaxRateValue
+    {
+        get => _taxtRateValue;
+        set {
+            if (_taxtRateValue == value) return;
+            _taxtRateValue = value;
+        }
+    }
 
     // Category Selection Management ----------------------------------------------------------------------
     public static int SelectedCategoryValue

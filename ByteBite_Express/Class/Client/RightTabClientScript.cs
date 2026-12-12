@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.Text;
 using ByteBite_Express;
+using ByteBite_Express.Class;
 using static ByteBite_Express.DatabaseHelper;
 
 public class RightTabClientScript
@@ -11,30 +13,39 @@ public class RightTabClientScript
     private CustomFlowPanel orderListTable = new CustomFlowPanel();
     private Label totalPriceLabel = new Label();
     private Label totalPriceValue = new Label();
-    private TouchTriggerButton purchaseBtn = new TouchTriggerButton();
+    private CustomButton placeOrderBtn = new CustomButton();
     private CustomButton modifyOrderCartBtn = new CustomButton();
-    private TextBox customerCommentTextBox = new TextBox();
-    public void Run(Form mainWindow, CustomFlowPanel orderListTable, Label totalPriceLabel, Label totalPriceValue, TouchTriggerButton purchaseBtn, CustomButton modifyOrderCartBtn, TextBox customerCommentTextBox) {
+    private CustomCommentBox customerCommentTextBox = new CustomCommentBox();
+    private Label taxRateLabel = new Label();
+    private Label taxtRateValue = new Label();
+    private Label subtotalValue = new Label();
+    public void Run(Form mainWindow, CustomFlowPanel orderListTable, Label totalPriceLabel, Label totalPriceValue, CustomButton placeOrderBtn, CustomButton modifyOrderCartBtn, CustomCommentBox customerCommentTextBox, Label taxRateLabel, Label taxtRateValue, Label subtotalValue) {
         this.mainWindow = mainWindow;
         this.orderListTable = orderListTable;
         this.totalPriceLabel = totalPriceLabel;
         this.totalPriceValue = totalPriceValue;
-        this.purchaseBtn = purchaseBtn;
+        this.placeOrderBtn = placeOrderBtn;
         this.modifyOrderCartBtn = modifyOrderCartBtn;
         this.customerCommentTextBox = customerCommentTextBox;
+        this.taxRateLabel = taxRateLabel;
+        this.taxtRateValue = taxtRateValue;
+        this.subtotalValue = subtotalValue;
         orderListTable.SizeChanged += (s, e) => CustomFunction.UpdateRowWidths(orderListTable);
-        purchaseBtn.Click += OnPlaceOrder_Click;
+        placeOrderBtn.Click += OnPlaceOrder_Click;
         modifyOrderCartBtn.Click += ModifyOrderCartBtn_Click;
         AppState.CartChanged += RefreshCartList;
+        taxRateLabel.Text = $"Tax ({AppState.TaxRateValue * 100}%)";
+        RefreshCartList();
     }
 
     public void RefreshCartList() {
         if (orderListTable.IsDisposed) return;
-        if (orderListTable.InvokeRequired) {
-            orderListTable.BeginInvoke(RefreshCartList);
-            return;
-        }
+        if (orderListTable.InvokeRequired) {orderListTable.BeginInvoke(RefreshCartList); return;}
         orderListTable.SuspendLayout();
+        totalPriceLabel.Text = "";
+        totalPriceValue.Text = "";
+        subtotalValue.Text = "";
+        taxtRateValue.Text = "";
         try {
             for (int i = orderListTable.Controls.Count - 1; i >= 0; i--) {
                 Control old = orderListTable.Controls[i];
@@ -47,7 +58,7 @@ public class RightTabClientScript
 
             var productsById = DatabaseHelper.FetchProducts().ToDictionary(p => p.Id);
             int cardWidth = Math.Max(120, orderListTable.ClientSize.Width - 12);
-            var totalPrice = 0.0;
+            var subTotal = 0.0;
 
             foreach (int[] entry in cart) {
                 if (entry.Length < 2) continue;
@@ -64,17 +75,24 @@ public class RightTabClientScript
                     quantity: quantity
                 )
                 {Width = cardWidth};
-                totalPrice += card.GetTotalPrice();
+                subTotal += card.GetTotalPrice();
                 card.ItemSelected += id => {OnCardTap(id);};
                 orderListTable.Controls.Add(card);
             }
-            if (totalPrice == 0.0) {
+            double tax = subTotal * AppState.TaxRateValue;
+            double grandTotal = subTotal + tax;
+            if (subTotal == 0.0) {
                 totalPriceLabel.Text = "";
                 totalPriceValue.Text = "";
+                subtotalValue.Text = "";
+                taxtRateValue.Text = "";
+
             }
             else {
                 totalPriceLabel.Text = $"Total Price: ";
-                totalPriceValue.Text = totalPrice.ToString("0.00");
+                totalPriceValue.Text = $"{grandTotal.ToString("#,##0.00", CultureInfo.CurrentCulture)} PHP";
+                subtotalValue.Text = $"{subTotal.ToString("#,##0.00", CultureInfo.CurrentCulture)} PHP";
+                taxtRateValue.Text = $"{tax.ToString("#,##0.00", CultureInfo.CurrentCulture)} PHP";
             }
         }
         finally {
@@ -93,10 +111,11 @@ public class RightTabClientScript
             return;
         }
         try {
-            string note = customerCommentTextBox.Text; // e.g. optional comment before purchase
+            string note = customerCommentTextBox.Texts; // e.g. optional comment before purchase
             int queueId = DatabaseHelper.SubmitOrderToQueue(cartSnapshot, note);
             AppState.ClearCart();
-            customerCommentTextBox.Clear();
+            //customerCommentTextBox.Clear();
+            customerCommentTextBox.Texts = "";
             MessageBox.Show($"Order #{queueId} sent to queue!", "Order Placed", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (Exception ex) {
@@ -104,7 +123,7 @@ public class RightTabClientScript
         }
     }
     private void ModifyOrderCartBtn_Click(object sender, EventArgs e) {
-        using var modal = new ModifyOrderModal(taxRate: 0.08);
+        using var modal = new ModifyOrderModal();
         if (modal.ShowDialog(mainWindow.FindForm()) == DialogResult.OK) {
             RefreshCartList();
         }

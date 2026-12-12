@@ -58,7 +58,7 @@ namespace ByteBite_Express
             header.Dock = DockStyle.Fill;
             header.Location = new Point(3, 3);
             header.Name = "header";
-            header.Size = new Size(794, 106);
+            header.Size = new Size(794, 84);
             header.TabIndex = 0;
             // 
             // leftTab
@@ -68,7 +68,7 @@ namespace ByteBite_Express
             leftTab.Dock = DockStyle.Fill;
             leftTab.Location = new Point(3, 3);
             leftTab.Name = "leftTab";
-            leftTab.Size = new Size(220, 326);
+            leftTab.Size = new Size(220, 348);
             leftTab.TabIndex = 0;
             // 
             // tableLayoutPanel3
@@ -87,7 +87,7 @@ namespace ByteBite_Express
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            tableLayoutPanel3.Size = new Size(220, 244);
+            tableLayoutPanel3.Size = new Size(220, 266);
             tableLayoutPanel3.TabIndex = 0;
             // 
             // managerNavBtn4
@@ -98,9 +98,9 @@ namespace ByteBite_Express
             managerNavBtn4.FlatStyle = FlatStyle.Flat;
             managerNavBtn4.Font = new Font("Bahnschrift SemiCondensed", 10F);
             managerNavBtn4.ForeColor = Color.FromArgb(176, 60, 60);
-            managerNavBtn4.Location = new Point(3, 186);
+            managerNavBtn4.Location = new Point(3, 201);
             managerNavBtn4.Name = "managerNavBtn4";
-            managerNavBtn4.Size = new Size(214, 55);
+            managerNavBtn4.Size = new Size(214, 62);
             managerNavBtn4.TabIndex = 3;
             managerNavBtn4.TabStop = false;
             managerNavBtn4.Text = "Purchase History";
@@ -115,9 +115,9 @@ namespace ByteBite_Express
             managerNavBtn3.FlatStyle = FlatStyle.Flat;
             managerNavBtn3.Font = new Font("Bahnschrift SemiCondensed", 10F);
             managerNavBtn3.ForeColor = Color.FromArgb(176, 60, 60);
-            managerNavBtn3.Location = new Point(3, 125);
+            managerNavBtn3.Location = new Point(3, 135);
             managerNavBtn3.Name = "managerNavBtn3";
-            managerNavBtn3.Size = new Size(214, 55);
+            managerNavBtn3.Size = new Size(214, 60);
             managerNavBtn3.TabIndex = 2;
             managerNavBtn3.TabStop = false;
             managerNavBtn3.Text = "Menu Management";
@@ -132,9 +132,9 @@ namespace ByteBite_Express
             managerNavBtn2.FlatStyle = FlatStyle.Flat;
             managerNavBtn2.Font = new Font("Bahnschrift SemiCondensed", 10F);
             managerNavBtn2.ForeColor = Color.FromArgb(176, 60, 60);
-            managerNavBtn2.Location = new Point(3, 64);
+            managerNavBtn2.Location = new Point(3, 69);
             managerNavBtn2.Name = "managerNavBtn2";
-            managerNavBtn2.Size = new Size(214, 55);
+            managerNavBtn2.Size = new Size(214, 60);
             managerNavBtn2.TabIndex = 1;
             managerNavBtn2.TabStop = false;
             managerNavBtn2.Text = "Order Queue";
@@ -151,7 +151,7 @@ namespace ByteBite_Express
             managerNavBtn1.ForeColor = Color.FromArgb(176, 60, 60);
             managerNavBtn1.Location = new Point(3, 3);
             managerNavBtn1.Name = "managerNavBtn1";
-            managerNavBtn1.Size = new Size(214, 55);
+            managerNavBtn1.Size = new Size(214, 60);
             managerNavBtn1.TabIndex = 0;
             managerNavBtn1.TabStop = false;
             managerNavBtn1.Text = "Dashboard";
@@ -168,8 +168,8 @@ namespace ByteBite_Express
             tableLayoutPanel1.Location = new Point(0, 0);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 2;
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 75F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 80F));
             tableLayoutPanel1.Size = new Size(800, 450);
             tableLayoutPanel1.TabIndex = 0;
             // 
@@ -181,11 +181,11 @@ namespace ByteBite_Express
             tableLayoutPanel2.Controls.Add(leftTab, 0, 0);
             tableLayoutPanel2.Controls.Add(MainPanel, 1, 0);
             tableLayoutPanel2.Dock = DockStyle.Fill;
-            tableLayoutPanel2.Location = new Point(3, 115);
+            tableLayoutPanel2.Location = new Point(3, 93);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
             tableLayoutPanel2.RowCount = 1;
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel2.Size = new Size(794, 332);
+            tableLayoutPanel2.Size = new Size(794, 354);
             tableLayoutPanel2.TabIndex = 1;
             // 
             // MainPanel
@@ -199,7 +199,7 @@ namespace ByteBite_Express
             MainPanel.RowCount = 2;
             MainPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
             MainPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 85F));
-            MainPanel.Size = new Size(562, 326);
+            MainPanel.Size = new Size(562, 348);
             MainPanel.TabIndex = 1;
             // 
             // SubHeader
@@ -213,7 +213,7 @@ namespace ByteBite_Express
             SubHeader.Name = "SubHeader";
             SubHeader.RowCount = 1;
             SubHeader.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            SubHeader.Size = new Size(556, 42);
+            SubHeader.Size = new Size(556, 46);
             SubHeader.TabIndex = 0;
             // 
             // managerDisplayLabel
@@ -224,7 +224,7 @@ namespace ByteBite_Express
             managerDisplayLabel.Location = new Point(3, 0);
             managerDisplayLabel.Name = "managerDisplayLabel";
             managerDisplayLabel.Padding = new Padding(10, 0, 0, 0);
-            managerDisplayLabel.Size = new Size(216, 42);
+            managerDisplayLabel.Size = new Size(216, 46);
             managerDisplayLabel.TabIndex = 0;
             managerDisplayLabel.Text = "label1";
             managerDisplayLabel.TextAlign = ContentAlignment.MiddleLeft;
