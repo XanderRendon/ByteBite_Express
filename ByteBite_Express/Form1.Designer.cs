@@ -1,4 +1,6 @@
-﻿namespace ByteBite_Express
+﻿using ByteBite_Express.Class.CustomComponent;
+
+namespace ByteBite_Express
 {
     partial class Form1
     {

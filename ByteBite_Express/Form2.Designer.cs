@@ -197,8 +197,8 @@ namespace ByteBite_Express
             MainPanel.Location = new Point(229, 3);
             MainPanel.Name = "MainPanel";
             MainPanel.RowCount = 2;
-            MainPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
-            MainPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 85F));
+            MainPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
+            MainPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 90F));
             MainPanel.Size = new Size(562, 348);
             MainPanel.TabIndex = 1;
             // 
@@ -213,7 +213,7 @@ namespace ByteBite_Express
             SubHeader.Name = "SubHeader";
             SubHeader.RowCount = 1;
             SubHeader.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            SubHeader.Size = new Size(556, 46);
+            SubHeader.Size = new Size(556, 28);
             SubHeader.TabIndex = 0;
             // 
             // managerDisplayLabel
@@ -224,7 +224,7 @@ namespace ByteBite_Express
             managerDisplayLabel.Location = new Point(3, 0);
             managerDisplayLabel.Name = "managerDisplayLabel";
             managerDisplayLabel.Padding = new Padding(10, 0, 0, 0);
-            managerDisplayLabel.Size = new Size(216, 46);
+            managerDisplayLabel.Size = new Size(216, 28);
             managerDisplayLabel.TabIndex = 0;
             managerDisplayLabel.Text = "label1";
             managerDisplayLabel.TextAlign = ContentAlignment.MiddleLeft;

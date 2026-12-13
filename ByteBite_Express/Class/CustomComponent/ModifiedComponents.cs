@@ -92,7 +92,7 @@ public class CustomFlowPanel : FlowLayoutPanel
 
 
 
-namespace ByteBite_Express {
+namespace ByteBite_Express.Class.CustomComponent {
     public class CustomButton : Button
     {
         private int borderSize = 0;

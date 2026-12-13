@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Text;
 using ByteBite_Express;
 using ByteBite_Express.Class;
+using ByteBite_Express.Class.CustomComponent;
 using static ByteBite_Express.DatabaseHelper;
 
 public class RightTabClientScript

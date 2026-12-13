@@ -20,5 +20,17 @@ namespace ByteBite_Express
             leftTabManagerScript.Run(managerNavButtons, managerDisplayLabel, this, SubHeader, MainPanel);
             
         }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData) {
+            if (keyData == (Keys.Control | Keys.Shift | Keys.M)) {
+                OpenSecretClientShortcut();
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        private void OpenSecretClientShortcut() {
+            Program.ShowClientWindow();
+        }
     }
 }

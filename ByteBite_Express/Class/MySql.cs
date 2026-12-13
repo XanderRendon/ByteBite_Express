@@ -90,15 +90,26 @@ namespace ByteBite_Express {
             bool show_item,
             string? ImagePath
         );
-        public static List<ProductRowData> FetchProducts(int? categoryId = null) {
+        public static List<ProductRowData> FetchProducts() {
+            return FetchProductsCore(categoryId: null);
+        }
+        public static List<ProductRowData> FetchProducts(int categoryId) {
+            return FetchProductsCore(categoryId);
+        }
+        public static List<ProductRowData> FetchProducts(int? categoryId) {
+            return FetchProductsCore(categoryId);
+        }
+
+        private static List<ProductRowData> FetchProductsCore(int? categoryId) {
             var list = new List<ProductRowData>();
             using var conn = DatabaseHelper.GetConnection();
             conn.Open();
-
             string sql = @"SELECT p.id, p.product_name, p.category AS category_id, c.category_name,
-            p.price, p.stock, p.available, p.show_item, p.image_path FROM products p
-            LEFT JOIN categories c ON p.category = c.id";
-            if (categoryId.HasValue) {sql += " WHERE p.category = @categoryId";}
+                p.price, p.stock, p.available, p.show_item, p.image_path
+                FROM products p LEFT JOIN categories c ON p.category = c.id";
+            if (categoryId.HasValue) {
+                sql += " WHERE p.category = @categoryId";
+            }
             sql += " ORDER BY p.id ASC;";
             using var cmd = new MySqlCommand(sql, conn);
             if (categoryId.HasValue) {
