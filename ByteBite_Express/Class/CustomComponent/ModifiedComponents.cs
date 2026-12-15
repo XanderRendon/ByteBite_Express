@@ -46,48 +46,57 @@ public class TouchTriggerButton : Button
     }
 }
 
-public class CustomFlowPanel : FlowLayoutPanel
+namespace ByteBite_Express.Class.CustomComponent
 {
-    private const int SB_HORZ = 0;
-    private const int SB_VERT = 1;
-    private const int WM_NCCALCSIZE = 0x0083;
-    private const int WM_PAINT = 0x000F;
-    private const int WM_NCPAINT = 0x0085;
+    public class CustomFlowPanel : FlowLayoutPanel
+    {
+        private const int SB_HORZ = 0;
+        private const int SB_VERT = 1;
+        private const int WM_NCCALCSIZE = 0x0083;
+        private const int WM_PAINT = 0x000F;
+        private const int WM_NCPAINT = 0x0085;
 
-    [DllImport("user32.dll")]
-    private static extern bool ShowScrollBar(IntPtr hWnd, int wBar, bool bShow);
-    public CustomFlowPanel() {
-        AutoScroll = true;
-        FlowDirection = FlowDirection.TopDown;
-        WrapContents = false;
-        AutoScroll = false;
-        HorizontalScroll.Enabled = false;
-        HorizontalScroll.Visible = false;
-        HorizontalScroll.Maximum = 0;
-        AutoScroll = true;
-    }
-
-    private void HideVerticalBar() {
-        if (IsHandleCreated) {
-            ShowScrollBar(Handle, SB_VERT, false);
+        [DllImport("user32.dll")]
+        private static extern bool ShowScrollBar(IntPtr hWnd, int wBar, bool bShow);
+        public CustomFlowPanel()
+        {
+            AutoScroll = true;
+            FlowDirection = FlowDirection.TopDown;
+            WrapContents = false;
+            AutoScroll = false;
+            HorizontalScroll.Enabled = false;
+            HorizontalScroll.Visible = false;
+            HorizontalScroll.Maximum = 0;
+            AutoScroll = true;
         }
-    }
-    protected override void OnHandleCreated(EventArgs e) {
-        base.OnHandleCreated(e);
-        HideVerticalBar();
-    }
-    protected override void OnLayout(LayoutEventArgs levent) {
-        base.OnLayout(levent);
-        HideVerticalBar();
-    }
-    protected override void WndProc(ref Message m) {
-        base.WndProc(ref m);
-        if (m.Msg is WM_NCCALCSIZE or WM_PAINT or WM_NCPAINT) {
+
+        private void HideVerticalBar()
+        {
+            if (IsHandleCreated)
+            {
+                ShowScrollBar(Handle, SB_VERT, false);
+            }
+        }
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
             HideVerticalBar();
+        }
+        protected override void OnLayout(LayoutEventArgs levent)
+        {
+            base.OnLayout(levent);
+            HideVerticalBar();
+        }
+        protected override void WndProc(ref Message m)
+        {
+            base.WndProc(ref m);
+            if (m.Msg is WM_NCCALCSIZE or WM_PAINT or WM_NCPAINT)
+            {
+                HideVerticalBar();
+            }
         }
     }
 }
-
 
 
 

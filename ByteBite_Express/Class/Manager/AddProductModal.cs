@@ -4,6 +4,7 @@ using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 using MySql.Data.MySqlClient;
+using ByteBite_Express.Class.CustomComponent;
 
 namespace ByteBite_Express
 {
@@ -421,24 +422,16 @@ namespace ByteBite_Express
 
             try
             {
-                using var conn = DatabaseHelper.GetConnection();
-                conn.Open();
-
-                const string sql = "SELECT id, category_name FROM categories ORDER BY category_name ASC;";
-                using var cmd = new MySqlCommand(sql, conn);
-                using var reader = cmd.ExecuteReader();
+                var categories = DatabaseHelper.FetchCategories();
 
                 int rowWidth = Math.Max(120, _categoryListContainer.ClientSize.Width - SystemInformation.VerticalScrollBarWidth - 20);
 
-                while (reader.Read())
+                foreach (var cat in categories)
                 {
-                    int id = reader.GetInt32("id");
-                    string categoryName = reader.GetString("category_name");
-
                     var option = new RadioButton
                     {
-                        Text = categoryName,
-                        Tag = id,
+                        Text = cat.CategoryName,
+                        Tag = cat.Id,
                         Width = rowWidth,
                         Height = 36,
                         Font = new Font("Bahnschrift SemiCondensed", 10F, FontStyle.Bold),
@@ -487,46 +480,30 @@ namespace ByteBite_Express
         {
             try
             {
-                using var conn = DatabaseHelper.GetConnection();
-                conn.Open();
-
-                const string sql = @"
-                    SELECT product_name, category, price, stock, image_path
-                    FROM products
-                    WHERE id = @id;";
-
-                using var cmd = new MySqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("@id", productId);
-
-                using var reader = cmd.ExecuteReader();
-                if (!reader.Read())
+                var product = DatabaseHelper.FetchProductForEdit(productId);
+                if (product == null)
                 {
                     MessageBox.Show("Product not found.", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     CancelAndClose();
                     return;
                 }
 
-                _nameBox.Text = reader.GetString("product_name");
-                _priceBox.Text = reader.GetDecimal("price").ToString("0.00");
-                _stockBox.Text = reader.GetInt32("stock").ToString();
+                _nameBox.Text = product.ProductName;
+                _priceBox.Text = product.Price.ToString("0.00");
+                _stockBox.Text = product.Stock.ToString();
 
-                int? catId = reader.IsDBNull(reader.GetOrdinal("category"))
-                    ? null
-                    : reader.GetInt32("category");
-                _selectedCategoryId = catId;
+                _selectedCategoryId = product.CategoryId;
 
                 foreach (Control ctrl in _categoryListContainer.Controls)
                 {
-                    if (ctrl is RadioButton rb && rb.Tag is int rbId && catId.HasValue && rbId == catId.Value)
+                    if (ctrl is RadioButton rb && rb.Tag is int rbId && product.CategoryId.HasValue && rbId == product.CategoryId.Value)
                     {
                         rb.Checked = true;
                         break;
                     }
                 }
 
-                _existingImagePath = reader.IsDBNull(reader.GetOrdinal("image_path"))
-                    ? null
-                    : reader.GetString("image_path");
+                _existingImagePath = product.ImagePath;
 
                 if (!string.IsNullOrWhiteSpace(_existingImagePath))
                 {
@@ -604,7 +581,35 @@ namespace ByteBite_Express
 
         public void SaveProduct(string nameText, string priceText, string stockText, string? finalImagePath, int? selectedCategoryId, int? editProductId)
         {
-            bool success = DatabaseHelper.SaveProduct(nameText, priceText, stockText, finalImagePath, selectedCategoryId, editProductId);
+            if (string.IsNullOrWhiteSpace(nameText))
+            {
+                _statusLabel.Text = "Please enter a product name.";
+                return;
+            }
+
+            if (!decimal.TryParse(priceText, out decimal price) || price < 0)
+            {
+                _statusLabel.Text = "Please enter a valid price.";
+                return;
+            }
+
+            if (!int.TryParse(stockText, out int stock) || stock < 0)
+            {
+                _statusLabel.Text = "Please enter a valid stock quantity.";
+                return;
+            }
+
+            bool available = stock > 0;
+
+            bool success = DatabaseHelper.SaveProduct(
+                editProductId,
+                nameText.Trim(),
+                selectedCategoryId,
+                price,
+                stock,
+                available,
+                finalImagePath);
+
             if (success)
             {
                 Debug.WriteLine("Product saved successfully.");

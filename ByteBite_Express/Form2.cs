@@ -21,6 +21,8 @@ namespace ByteBite_Express
             
         }
 
+
+
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData) {
             if (keyData == (Keys.Control | Keys.Shift | Keys.M)) {
                 OpenSecretClientShortcut();

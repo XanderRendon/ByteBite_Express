@@ -8,14 +8,18 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+	<ItemGroup>
+      <Content Include="Backend\MySQLstatements\**\*.sql">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	</ItemGroup>
+	
   <ItemGroup>
     <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="Class\Manager\OrderHistoryScript.cs">
-      <SubType>Component</SubType>
-    </Compile>
+    <Compile Update="Class\Manager\OrderHistoryScript.cs" />
     <Compile Update="Class\Manager\OrderQueueScript.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -32,5 +36,15 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Backend\MySQLstatements\Categories\" />
+    <Folder Include="Backend\MySQLstatements\Dashboard\" />
+    <Folder Include="Backend\MySQLstatements\OrderHistory\" />
+    <Folder Include="Backend\MySQLstatements\OrderQueue\" />
+    <Folder Include="Backend\MySQLstatements\Products\" />
+  </ItemGroup>
+	
+	
 
 </Project>

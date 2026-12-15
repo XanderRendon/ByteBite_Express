@@ -1,7 +1,8 @@
 ﻿
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
+using ByteBite_Express.Class.CustomComponent;
 
-public static class CustomFunction{
+public static class CustomFunction {
     public static void ClosePopup(Panel window)
     {
         //Closed?.Invoke();

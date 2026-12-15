@@ -1,16 +1,18 @@
 ﻿public static class AppState {
+    public static int ActiveUserId { get; set; } = 1;
+    public static string ActiveUserEmail { get; set; } = string.Empty;
+    public static bool IsLoggedIn => ActiveUserId > 0;
     private static double _taxtRateValue = 0.08;
     private static int _selectedCategoryValue = 1;
     private static int _selectedManagerNavValue = 1;
-    private static int[] _selectedItem = new[] { 0, 0 };
+    private static int _selectedItem = 0;
     private static List<int[]> _cartItems = new();
     public static event Action? SelectedCategoryChanged;
     public static event Action? SelectedManagerNavChanged;
     public static event Action? SelectedItemChanged;
     public static event Action? CartChanged;
 
-    public static double TaxRateValue
-    {
+    public static double TaxRateValue {
         get => _taxtRateValue;
         set {
             if (_taxtRateValue == value) return;
@@ -19,65 +21,43 @@
     }
 
     // Category Selection Management ----------------------------------------------------------------------
-    public static int SelectedCategoryValue
-    {
+    public static int SelectedCategoryValue {
         get => _selectedCategoryValue;
-        set
-        {
+        set {
             if (_selectedCategoryValue == value) return;
             _selectedCategoryValue = value;
             SelectedCategoryChanged?.Invoke();
         }
     }
     // Manager Navigation Selection Management ----------------------------------------------------------------------
-    public static int SelectedManagerNavValue
-    {
+    public static int SelectedManagerNavValue {
         get => _selectedManagerNavValue;
-        set
-        {
+        set {
             if (_selectedManagerNavValue == value) return;
             _selectedManagerNavValue = value;
             SelectedManagerNavChanged?.Invoke();
         }
     }
     // Item Selection Management ----------------------------------------------------------------------
-    public static int[] SelectedItem
-    {
+    private static int SelectedItem {
         get => _selectedItem;
-        set
-        {
-            int categoryId = (value != null && value.Length > 0) ? value[0] : 0;
-            int itemId = (value != null && value.Length > 1) ? value[1] : 0;
-
-            var next = (categoryId > 0 && itemId > 0)
-                ? new[] { categoryId, itemId }
-                : new[] { 0, 0 };
-
-            if (_selectedItem.SequenceEqual(next)) return;
-            _selectedItem = next;
+        set {
+            if (_selectedItem == value) return;
+            _selectedItem = value;
             SelectedItemChanged?.Invoke();
         }
     }
-    public static void SetSelectedItem(int categoryId, int itemId) {
-        SelectedItem = (categoryId > 0 && itemId > 0)
-            ? new[] { categoryId, itemId }
-            : new[] { 0, 0 };
-    }
     public static void SetSelectedItem(int itemId) {
-        SetSelectedItem(_selectedCategoryValue, itemId);
+        SelectedItem = itemId;
     }
     public static void ClearSelectedItem() {
-        SelectedItem = new[] { 0, 0 };
+        SelectedItem = 0;
     }
-    public static bool IsItemSelected(int categoryId, int itemId) {
-        return _selectedItem.Length >= 2 &&
-               _selectedItem[0] == categoryId &&
-               _selectedItem[1] == itemId;
+    public static bool IsItemSelected(int itemId) {
+        return  _selectedItem == itemId;
     }
-    public static bool IsSameSelection(int categoryId, int itemId) {
-        return SelectedItem.Length >= 2 &&
-               SelectedItem[0] == categoryId &&
-               SelectedItem[1] == itemId;
+    public static bool IsSameSelection(int itemId) {
+        return SelectedItem == itemId;
     }
 
     // Cart Management ----------------------------------------------------------------------

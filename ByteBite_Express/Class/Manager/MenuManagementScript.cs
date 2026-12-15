@@ -223,39 +223,54 @@ public class MenuManagementPanel: Panel {
         RefreshCatalog();
     }
 
-    public void LoadCategoryOptions() {
+    public void LoadCategoryOptions()
+    {
         if (categoryOptionBox == null) return;
+
         int? previousCategoryId = (categoryOptionBox.SelectedItem as CategoryOptionItem)?.CategoryId;
-        var options = new List<CategoryOptionItem>{new() { CategoryId = null, Name = "Show All" }};
-        try {
-            using var conn = DatabaseHelper.GetConnection();
-            conn.Open();
-            const string sql = "SELECT id, category_name FROM categories ORDER BY category_name ASC;";
-            using var cmd = new MySqlCommand(sql, conn);
-            using var reader = cmd.ExecuteReader();
-            while (reader.Read()) {
-                options.Add(new CategoryOptionItem {
-                    CategoryId = reader.GetInt32("id"),
-                    Name = reader.IsDBNull(reader.GetOrdinal("category_name"))? string.Empty: reader.GetString("category_name")
+        var options = new List<CategoryOptionItem>
+    {
+        new() { CategoryId = null, Name = "Show All" }
+    };
+
+        try
+        {
+            var categories = DatabaseHelper.FetchCategories();
+            foreach (var cat in categories)
+            {
+                options.Add(new CategoryOptionItem
+                {
+                    CategoryId = cat.Id,
+                    Name = cat.CategoryName ?? string.Empty
                 });
             }
         }
-        catch (Exception ex) {
-            MessageBox.Show($"Failed to load categories: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Failed to load categories: {ex.Message}", "Database Error",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+
         isLoadingCategories = true;
-        try {
+        try
+        {
             categoryOptionBox.DataSource = null;
             categoryOptionBox.Items.Clear();
-            foreach (var option in options) {
+            foreach (var option in options)
+            {
                 categoryOptionBox.Items.Add(option);
             }
-            if (categoryOptionBox.Items.Count > 0) {
-                int selectedIndex = previousCategoryId.HasValue? options.FindIndex(o => o.CategoryId == previousCategoryId.Value): 0;
+
+            if (categoryOptionBox.Items.Count > 0)
+            {
+                int selectedIndex = previousCategoryId.HasValue
+                    ? options.FindIndex(o => o.CategoryId == previousCategoryId.Value)
+                    : 0;
                 categoryOptionBox.SelectedIndex = selectedIndex >= 0 ? selectedIndex : 0;
             }
         }
-        finally {
+        finally
+        {
             isLoadingCategories = false;
         }
     }
@@ -465,7 +480,7 @@ public class MenuManagementPanel: Panel {
             Font = new Font("Bahnschrift SemiCondensed", 8.5F, FontStyle.Bold),
         };
         btnRestock.Click += (_, _) => {
-            bool changed = DatabaseHelper.RestockProduct(item.Id, item.Stock);
+            bool changed = DatabaseHelper.RestockProduct(item.Id);
             if (changed) {
                 LoadProducts();
             }
@@ -492,7 +507,7 @@ public class MenuManagementPanel: Panel {
             Font = new Font("Bahnschrift SemiCondensed", 8.5F, FontStyle.Bold),
         };
         btnDelete.Click += (_, _) => {
-            bool deleted = DatabaseHelper.DeleteProduct(item.Id, item.ProductName);
+            bool deleted = DatabaseHelper.DeleteProduct(item.Id);
             if (deleted) {
                 LoadProducts();
             }

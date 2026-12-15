@@ -13,21 +13,25 @@ namespace ByteBite_Express
         public Form1()
         {
             InitializeComponent();
-            middleTabClientScript.Run(ItemDisplayTable, CategoryDisplayLabel);
-            leftTabClientScript.Run(CategoryBtnTable);
+            middleTabClientScript.Run(ItemDisplayTable, CategoryDisplayLabel, NumberOfItemsLabel);
+            leftTabClientScript.Run(FlowPanelButton);
             rightTabClientScript.Run(this, OrderListTable, TotalPriceLabel, TotalPriceValue, PlaceOrderBtn, ModifyOrderBtn,
                 CustomerCommentBox, TaxRateLabel, TaxtRateValue, SubtotalValue);
         }
-        protected override bool ProcessCmdKey(ref Message msg, Keys keyData) {
-            if (keyData == (Keys.Control | Keys.Shift | Keys.M)) {
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == (Keys.Control | Keys.Shift | Keys.M))
+            {
                 OpenSecretManagerShortcut();
                 return true;
             }
             return base.ProcessCmdKey(ref msg, keyData);
         }
-        private void OpenSecretManagerShortcut() {
+        private void OpenSecretManagerShortcut()
+        {
             using var loginModal = new ManagerLoginModal();
-            if (loginModal.ShowDialog(this) == DialogResult.OK) {
+            if (loginModal.ShowDialog(this) == DialogResult.OK)
+            {
                 Program.ShowManagerWindow();
             }
         }

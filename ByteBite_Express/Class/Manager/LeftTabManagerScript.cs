@@ -34,7 +34,10 @@ public class LeftTabManagerScript
 
         if (AppState.SelectedManagerNavValue == 1) {
             var panelSection = new DashboardPanel(MainWindow, MainPanel, SubHeader);
-            //panelSection.LoadDashboardData();
+            panelSection.ActiveOrdersClicked += () => { AppState.SelectedManagerNavValue = 2; };
+            panelSection.CompletedOrdersClicked += () => { AppState.SelectedManagerNavValue = 4; };
+            panelSection.LowStockAlertClicked += () => { AppState.SelectedManagerNavValue = 3; };
+            panelSection.OpenPurchaseHistoryClicked += () => { AppState.SelectedManagerNavValue = 4; };
             MainPanel.Controls.Add(panelSection, 0, 1);
         }
         else if (AppState.SelectedManagerNavValue == 2) {
@@ -46,7 +49,7 @@ public class LeftTabManagerScript
         else if (AppState.SelectedManagerNavValue == 3) {
             var panelSection = new MenuManagementPanel(MainWindow, MainPanel, SubHeader);
             panelSection.LoadProducts();
-            DatabaseHelper.AddedItemToDatabase += panelSection.LoadProducts;
+            //DatabaseHelper.AddedItemToDatabase += panelSection.LoadProducts; --------------------------------------------------
             MainPanel.Controls.Add(panelSection, 0, 1);
         }
         else if (AppState.SelectedManagerNavValue == 4)

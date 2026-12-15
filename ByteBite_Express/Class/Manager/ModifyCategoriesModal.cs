@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using MySql.Data.MySqlClient;
+using ByteBite_Express.Class.CustomComponent;
 
 namespace ByteBite_Express
 {
@@ -288,13 +289,12 @@ namespace ByteBite_Express
 
             try
             {
-                using var conn = DatabaseHelper.GetConnection();
-                conn.Open();
-
-                const string sql = "INSERT INTO categories (category_name) VALUES (@category_name);";
-                using var cmd = new MySqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("@category_name", categoryName);
-                cmd.ExecuteNonQuery();
+                bool inserted = DatabaseHelper.InsertCategory(categoryName);
+                if (!inserted)
+                {
+                    _statusLabel.Text = "Could not save category.";
+                    return;
+                }
 
                 _newCategoryBox.Clear();
                 LoadCategories();
@@ -319,23 +319,12 @@ namespace ByteBite_Express
                 }
                 _rows.Clear();
 
-                using var conn = DatabaseHelper.GetConnection();
-                conn.Open();
-
-                const string sql = "SELECT id, category_name FROM categories ORDER BY id ASC;";
-                using var cmd = new MySqlCommand(sql, conn);
-                using var reader = cmd.ExecuteReader();
-
+                var categories = DatabaseHelper.FetchCategoriesOrderById();
                 int rowWidth = Math.Max(140, _categoryListContainer.ClientSize.Width - 12);
 
-                while (reader.Read())
+                foreach (var cat in categories)
                 {
-                    int id = reader.GetInt32("id");
-                    string name = reader.IsDBNull(reader.GetOrdinal("category_name"))
-                        ? string.Empty
-                        : reader.GetString("category_name");
-
-                    AddCategoryRow(id, name, rowWidth);
+                    AddCategoryRow(cat.Id, cat.CategoryName, rowWidth);
                 }
             }
             catch (Exception ex)

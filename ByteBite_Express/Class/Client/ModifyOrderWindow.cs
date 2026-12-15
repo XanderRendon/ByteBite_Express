@@ -336,67 +336,97 @@ namespace ByteBite_Express
             }
         }
 
-        private Panel CreateDraftItemCard(DatabaseHelper.ProductRowData product, int quantity) {
-            var card = new Panel {
-                Height = 70,
-                Margin = new Padding(2),
-                BackColor = RowCream,
+        private Panel CreateDraftItemCard(DatabaseHelper.ProductRowData product, int quantity)
+        {
+            decimal lineSubtotal = product.Price * quantity;
+
+            var card = new Panel
+            {
+                Height = 72,
+                Margin = new Padding(2, 3, 2, 3),
+                BackColor = CardSurface,
+            };
+            card.Paint += (_, e) =>
+            {
+                int w = card.ClientSize.Width - 2;
+                int h = card.ClientSize.Height - 2;
+                if (w <= 0 || h <= 0) return;
+
+                using var borderPen = new Pen(DividerColor, 1.5F)
+                {
+                    Alignment = System.Drawing.Drawing2D.PenAlignment.Inset
+                };
+                e.Graphics.DrawRectangle(borderPen, 1, 1, w, h);
             };
 
-            var table = new TableLayoutPanel {
-                Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
+            var table = new TableLayoutPanel
+            {
                 Dock = DockStyle.Fill,
                 RowCount = 1,
                 ColumnCount = 3,
+                Padding = new Padding(6, 4, 6, 4),
+                BackColor = Color.Transparent,
             };
+            table.RowStyles.Clear();
             table.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             table.ColumnStyles.Clear();
-            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 10F)); // Thumbnail
-            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 70F)); // Name + price
-            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F)); // 
+            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14F)); // Thumbnail
+            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 58F)); // Name + unit/line price
+            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 28F)); // Qty stepper + Remove
             card.Controls.Add(table);
 
-            var pic = new PictureBox {
+            var pic = new PictureBox
+            {
                 Dock = DockStyle.Fill,
-                SizeMode = PictureBoxSizeMode.StretchImage,
+                SizeMode = PictureBoxSizeMode.Zoom,
                 Margin = new Padding(4),
-                BackColor = CardSurface,
+                BackColor = CreamBg,
             };
-            if (!string.IsNullOrWhiteSpace(product.ImagePath)) {
-                string fullPath = Path.IsPathRooted(product.ImagePath)? product.ImagePath: Path.Combine(AppDomain.CurrentDomain.BaseDirectory, product.ImagePath);
+            if (!string.IsNullOrWhiteSpace(product.ImagePath))
+            {
+                string fullPath = Path.IsPathRooted(product.ImagePath)
+                    ? product.ImagePath
+                    : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, product.ImagePath);
                 if (File.Exists(fullPath)) pic.ImageLocation = fullPath;
             }
             table.Controls.Add(pic, 0, 0);
 
-            var subTable1 = new TableLayoutPanel {
+            var subTable1 = new TableLayoutPanel
+            {
                 Dock = DockStyle.Fill,
                 RowCount = 2,
                 ColumnCount = 1,
+                Padding = new Padding(4, 2, 4, 2),
+                BackColor = Color.Transparent,
             };
+            subTable1.ColumnStyles.Clear();
             subTable1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             subTable1.RowStyles.Clear();
-            subTable1.RowStyles.Add(new RowStyle(SizeType.Percent, 60F));
-            subTable1.RowStyles.Add(new RowStyle(SizeType.Percent, 40F));
+            subTable1.RowStyles.Add(new RowStyle(SizeType.Percent, 55F));
+            subTable1.RowStyles.Add(new RowStyle(SizeType.Percent, 45F));
             table.Controls.Add(subTable1, 1, 0);
 
-            var nameLabel = new Label {
-                Text = $"{product.ProductName} (${product.Price:0.00})",
+            var nameLabel = new Label
+            {
+                Text = product.ProductName,
                 Dock = DockStyle.Fill,
-                TextAlign = ContentAlignment.MiddleLeft,
-                ForeColor = WarmBrownInk,
-                Font = new Font("Bahnschrift SemiCondensed", 9F, FontStyle.Bold),
+                TextAlign = ContentAlignment.BottomLeft,
+                ForeColor = EspressoInk,
+                Font = new Font("Bahnschrift SemiCondensed", 10F, FontStyle.Bold),
                 AutoEllipsis = true,
+                Margin = Padding.Empty,
             };
             subTable1.Controls.Add(nameLabel, 0, 0);
 
             var priceLabel = new Label
             {
-                Text = product.Price.ToString("#,##0.00", CultureInfo.CurrentCulture) + " PHP",
+                Text = $"{product.Price.ToString("#,##0.00", CultureInfo.CurrentCulture)} PHP each  •  {lineSubtotal.ToString("#,##0.00", CultureInfo.CurrentCulture)} PHP",
                 Dock = DockStyle.Fill,
-                TextAlign = ContentAlignment.MiddleLeft,
-                ForeColor = Color.LightGray,
-                Font = new Font("Bahnschrift SemiCondensed", 8F, FontStyle.Bold),
+                TextAlign = ContentAlignment.TopLeft,
+                ForeColor = MutedInk,
+                Font = new Font("Bahnschrift SemiCondensed", 8.5F, FontStyle.Bold),
                 AutoEllipsis = true,
+                Margin = Padding.Empty,
             };
             subTable1.Controls.Add(priceLabel, 0, 1);
 
@@ -405,18 +435,24 @@ namespace ByteBite_Express
                 Dock = DockStyle.Fill,
                 RowCount = 2,
                 ColumnCount = 1,
+                Padding = new Padding(2, 2, 2, 0),
+                BackColor = Color.Transparent,
             };
+            subTable2.ColumnStyles.Clear();
             subTable2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             subTable2.RowStyles.Clear();
-            subTable2.RowStyles.Add(new RowStyle(SizeType.Percent, 60F));
-            subTable2.RowStyles.Add(new RowStyle(SizeType.Percent, 40F));
+            subTable2.RowStyles.Add(new RowStyle(SizeType.Percent, 62F));
+            subTable2.RowStyles.Add(new RowStyle(SizeType.Percent, 38F));
             table.Controls.Add(subTable2, 2, 0);
 
-            var subTable3 = new TableLayoutPanel {
+            var subTable3 = new TableLayoutPanel
+            {
                 Dock = DockStyle.Fill,
                 RowCount = 1,
                 ColumnCount = 3,
+                BackColor = Color.Transparent,
             };
+            subTable3.RowStyles.Clear();
             subTable3.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             subTable3.ColumnStyles.Clear();
             subTable3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
@@ -424,19 +460,18 @@ namespace ByteBite_Express
             subTable3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
             subTable2.Controls.Add(subTable3, 0, 0);
 
-            var minusBtn = new CustomButton {
+            var minusBtn = new CustomButton
+            {
                 Text = "−",
                 Dock = DockStyle.Fill,
-                //Margin = new Padding(2, 10, 2, 10),
-                BorderRadius = 20,
+                Margin = new Padding(1, 2, 1, 2),
+                BorderRadius = 8,
                 BackColor = CrimsonRemove,
                 ForeColor = Color.White,
-                TextAlign = ContentAlignment.MiddleCenter,
-                Font = new Font("Bahnschrift SemiCondensed", 8.5F, FontStyle.Bold),
-                Cursor = Cursors.Hand,
+                Font = new Font("Bahnschrift SemiCondensed", 9F, FontStyle.Bold),
             };
-            minusBtn.FlatAppearance.BorderSize = 0;
-            minusBtn.Click += (_, _) => {
+            minusBtn.Click += (_, _) =>
+            {
                 int nextQty = quantity - 1;
                 if (nextQty <= 0) _draftQuantities.Remove(product.Id);
                 else _draftQuantities[product.Id] = nextQty;
@@ -444,29 +479,30 @@ namespace ByteBite_Express
             };
             subTable3.Controls.Add(minusBtn, 0, 0);
 
-            var qtyLabel = new Label {
+            var qtyLabel = new Label
+            {
                 Text = $"{quantity}x",
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleCenter,
-                ForeColor = WarmBrownInk,
-                Font = new Font("Bahnschrift SemiCondensed", 7.5F, FontStyle.Bold),
+                ForeColor = EspressoInk,
+                Font = new Font("Bahnschrift SemiCondensed", 9F, FontStyle.Bold),
             };
             subTable3.Controls.Add(qtyLabel, 1, 0);
 
-            var plusBtn = new CustomButton {
+            var plusBtn = new CustomButton
+            {
                 Text = "+",
                 Dock = DockStyle.Fill,
-                //Margin = new Padding(2, 10, 2, 10),
-                BorderRadius = 20,
+                Margin = new Padding(1, 2, 1, 2),
+                BorderRadius = 8,
                 BackColor = TerracottaAccent,
                 ForeColor = EspressoInk,
-                TextAlign = ContentAlignment.MiddleCenter,
-                Font = new Font("Bahnschrift SemiCondensed", 8.5F, FontStyle.Bold),
-                Cursor = Cursors.Hand,
+                Font = new Font("Bahnschrift SemiCondensed", 9F, FontStyle.Bold),
             };
-            plusBtn.FlatAppearance.BorderSize = 0;
-            plusBtn.Click += (_, _) => {
-                if (quantity + 1 > product.Stock) {
+            plusBtn.Click += (_, _) =>
+            {
+                if (quantity + 1 > product.Stock)
+                {
                     MessageBox.Show($"Only {product.Stock} in stock for '{product.ProductName}'.",
                         "Stock Limit", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
@@ -476,19 +512,22 @@ namespace ByteBite_Express
             };
             subTable3.Controls.Add(plusBtn, 2, 0);
 
-            var removeBtn = new Button {
+            var removeBtn = new Button
+            {
                 Text = "Remove",
                 Dock = DockStyle.Fill,
                 FlatStyle = FlatStyle.Flat,
                 BackColor = Color.Transparent,
-                ForeColor = WarmBrownInk,
+                ForeColor = CrimsonRemove,
                 TextAlign = ContentAlignment.MiddleCenter,
-                Font = new Font("Bahnschrift SemiCondensed", 7.5F, FontStyle.Bold),
+                Font = new Font("Bahnschrift SemiCondensed", 8.5F, FontStyle.Bold),
                 Cursor = Cursors.Hand,
+                Margin = Padding.Empty,
             };
             removeBtn.FlatAppearance.BorderSize = 0;
-            removeBtn.FlatAppearance.MouseOverBackColor = CardSurface;
-            removeBtn.Click += (_, _) => {
+            removeBtn.FlatAppearance.MouseOverBackColor = CreamBg;
+            removeBtn.Click += (_, _) =>
+            {
                 _draftQuantities.Remove(product.Id);
                 RebuildDraftList();
             };

@@ -45,8 +45,8 @@ public class RightTabClientScript
         orderListTable.SuspendLayout();
         totalPriceLabel.Text = "";
         totalPriceValue.Text = "";
-        subtotalValue.Text = "";
-        taxtRateValue.Text = "";
+        subtotalValue.Text = "0.00 PHP";
+        taxtRateValue.Text = "0.00 PHP";
         try {
             for (int i = orderListTable.Controls.Count - 1; i >= 0; i--) {
                 Control old = orderListTable.Controls[i];
@@ -104,23 +104,40 @@ public class RightTabClientScript
         AppState.DecreaseItemQuantity(itemId);
     }
 
-    private void OnPlaceOrder_Click(object? sender, EventArgs e) {
+    private void OnPlaceOrder_Click(object? sender, EventArgs e)
+    {
         int[][] cartSnapshot = AppState.CartItems;
-        if (cartSnapshot.Length == 0) {
+        if (cartSnapshot.Length == 0)
+        {
             MessageBox.Show("Your cart is empty.", "Cart Empty",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
-        try {
-            string note = customerCommentTextBox.Texts; // e.g. optional comment before purchase
-            int queueId = DatabaseHelper.SubmitOrderToQueue(cartSnapshot, note);
+
+        try
+        {
+            string note = customerCommentTextBox.Texts;
+            var items = new List<(int ProductId, int Quantity)>();
+            foreach (int[] entry in cartSnapshot)
+            {
+                if (entry != null && entry.Length >= 2)
+                {
+                    items.Add((entry[0], entry[1]));
+                }
+            }
+
+            string orderNumber = $"ORD-{DateTime.Now:HHmmss}-{Random.Shared.Next(10, 99)}";
+            string placedOrderNumber = DatabaseHelper.SubmitOrderToQueue(orderNumber, note, items);
+
             AppState.ClearCart();
-            //customerCommentTextBox.Clear();
             customerCommentTextBox.Texts = "";
-            MessageBox.Show($"Order #{queueId} sent to queue!", "Order Placed", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show($"Order {placedOrderNumber} sent to queue!", "Order Placed",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-        catch (Exception ex) {
-            MessageBox.Show($"Could not place order: {ex.Message}", "Order Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Could not place order: {ex.Message}", "Order Error",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
     private void ModifyOrderCartBtn_Click(object sender, EventArgs e) {

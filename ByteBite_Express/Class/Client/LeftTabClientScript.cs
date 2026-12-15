@@ -1,45 +1,104 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using ByteBite_Express;
+using ByteBite_Express.Class.CustomComponent;
 using MySql.Data.MySqlClient;
-using static ByteBite_Express.DatabaseHelper;
 
 public class LeftTabClientScript
 {
-    private TableLayoutPanel categoryBtnTable = new TableLayoutPanel();
-    private readonly List<CategoryButtonTemplate> categoryButtons = new();
-    public void Run(TableLayoutPanel categoryBtnTable) {
+    private CustomFlowPanel categoryBtnTable = new CustomFlowPanel();
+    private readonly List<CategoryButtonEntry> categoryButtons = new();
+
+    private static readonly Color NormalBack = Color.FromArgb(250, 246, 238);     // CardSurface
+    private static readonly Color SelectedBack = Color.FromArgb(126, 59, 40);    // ChestnutBtn
+    private static readonly Color NormalFore = Color.FromArgb(43, 27, 18);      // EspressoInk
+    private static readonly Color SelectedFore = Color.FromArgb(250, 246, 238);  // CardSurface
+
+    private sealed class CategoryButtonEntry
+    {
+        public int CategoryId { get; init; }
+        public CustomButton Button { get; init; } = null!;
+    }
+
+    public void Run(CustomFlowPanel categoryBtnTable)
+    {
         this.categoryBtnTable = categoryBtnTable;
+        this.categoryBtnTable.AutoScroll = true;
+        this.categoryBtnTable.SizeChanged -= CategoryBtnTable_SizeChanged;
+        this.categoryBtnTable.SizeChanged += CategoryBtnTable_SizeChanged;
+
         LoadCategoryButtons();
     }
+
+    private void CategoryBtnTable_SizeChanged(object? sender, EventArgs e)
+    {
+        ResizeCategoryButtons();
+    }
+
+    private void ResizeCategoryButtons()
+    {
+        int targetWidth = Math.Max(100, categoryBtnTable.ClientSize.Width - 16);
+        foreach (var entry in categoryButtons)
+        {
+            entry.Button.Width = targetWidth;
+        }
+    }
+
     private void LoadCategoryButtons()
     {
-        CustomFunction.ClearColumnControls(categoryBtnTable, 0);
+        categoryBtnTable.SuspendLayout();
+        categoryBtnTable.Controls.Clear();
         categoryButtons.Clear();
 
-        categoryBtnTable.SuspendLayout();
         try
         {
-            using var conn = DatabaseHelper.GetConnection();
-            conn.Open();
-            const string sql = "SELECT id, category_name FROM categories ORDER BY id ASC LIMIT 6;";
-            using var cmd = new MySqlCommand(sql, conn);
-            using var reader = cmd.ExecuteReader();
-            int rowIndex = 0;
-            while (reader.Read() && rowIndex < 6)
-            {
-                int catId = reader.GetInt32("id");
-                string catName = reader.GetString("category_name");
+            var categories = DatabaseHelper.FetchCategoriesOrderById();
+            int buttonWidth = Math.Max(100, categoryBtnTable.ClientSize.Width - 16);
 
-                var btn = new CategoryButtonTemplate(catId, catName);
-                btn.ItemSelected += selectedId => {
-                    AppState.SelectedCategoryValue = selectedId;
-                    HighlightSelectedCategory(selectedId);
+            foreach (var cat in categories)
+            {
+                int catId = cat.Id;
+                string catName = string.IsNullOrWhiteSpace(cat.CategoryName)
+                    ? "Uncategorized"
+                    : cat.CategoryName;
+
+                var btn = new CustomButton
+                {
+                    Text = catName,
+                    Width = buttonWidth,
+                    Height = 46,
+                    Margin = new Padding(4, 4, 4, 4),
+                    BorderRadius = 10,
+                    BackColor = NormalBack,
+                    ForeColor = NormalFore,
+                    Font = new Font("Bahnschrift SemiCondensed", 10.5F, FontStyle.Bold),
                 };
-                categoryButtons.Add(btn);
-                categoryBtnTable.Controls.Add(btn, 0, rowIndex);
-                rowIndex++;
+
+                btn.Click += (_, _) =>
+                {
+                    AppState.SelectedCategoryValue = catId;
+                    HighlightSelectedCategory(catId);
+                };
+
+                categoryButtons.Add(new CategoryButtonEntry
+                {
+                    CategoryId = catId,
+                    Button = btn
+                });
+
+                categoryBtnTable.Controls.Add(btn);
+            }
+
+            if (categoryButtons.Count > 0)
+            {
+                int activeId = AppState.SelectedCategoryValue is int currentId && currentId > 0
+                    ? currentId
+                    : categoryButtons[0].CategoryId;
+
+                AppState.SelectedCategoryValue = activeId;
+                HighlightSelectedCategory(activeId);
             }
         }
         catch (Exception ex)
@@ -50,17 +109,18 @@ public class LeftTabClientScript
         finally
         {
             categoryBtnTable.ResumeLayout();
+            ResizeCategoryButtons();
         }
     }
+
     private void HighlightSelectedCategory(int selectedId)
     {
-        Color normalBack = Color.FromArgb(219, 196, 165);
-        Color selectedBack = Color.FromArgb(176, 60, 60);
-        Color normalFore = Color.FromArgb(176, 60, 60);
-        Color selectedFore = Color.FromArgb(250, 246, 238);
-        foreach (var btn in categoryButtons) {
-            btn.SetSelected(btn.CategoryId == selectedId, normalBack, selectedBack, normalFore, selectedFore);
+        foreach (var entry in categoryButtons)
+        {
+            bool isSelected = entry.CategoryId == selectedId;
+            entry.Button.BackColor = isSelected ? SelectedBack : NormalBack;
+            entry.Button.ForeColor = isSelected ? SelectedFore : NormalFore;
+            entry.Button.Invalidate();
         }
     }
 }
-

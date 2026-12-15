@@ -31,7 +31,7 @@ public sealed class OrderDetailsForm : Form
         // Header info: Order ID, Date & Time, Status
         var headerLabel = new Label
         {
-            Text = $"Order: {order.OrderNumber}   |   Status: {order.OrderStatus}\n" +
+            Text = $"Order: {order.OrderNumber}   |   Status: {order.Status}\n" +
                    $"Date & Time: {order.CreatedAt:yyyy-MM-dd HH:mm:ss}",
             AutoSize = true,
             Dock = DockStyle.Top,
