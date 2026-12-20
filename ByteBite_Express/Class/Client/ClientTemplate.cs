@@ -3,25 +3,7 @@ using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
 
-public class CategoryButtonTemplate : TouchTriggerButton {
-    public int CategoryId { get;}
-    public event Action<int>? ItemSelected;
-    public CategoryButtonTemplate(int id, string name) {
-        CategoryId = id;
-        Text = name;
-        Dock = DockStyle.Fill;
-        BackColor = Color.FromArgb(219, 196, 165);
-        ForeColor = Color.FromArgb(176, 60, 60);
-        void OnClick(object? s, EventArgs e) => ItemSelected?.Invoke(CategoryId);
-        Click += OnClick;
-    }
-    public void SetSelected(bool isSelected, Color normalBack, Color selectedBack, Color normalFore, Color selectedFore) {
-        Color cardBack = isSelected ? selectedBack : normalBack;
-        Color textColor = isSelected ? selectedFore : normalFore;
-        BackColor = cardBack;
-        ForeColor = textColor;
-    }
-}
+
 public class CartItemCard : Panel
 {
     public int ItemId { get; }

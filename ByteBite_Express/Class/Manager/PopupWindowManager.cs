@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.Globalization;
 using System.Windows.Forms;
 using ByteBite_Express;
 
@@ -22,10 +23,10 @@ public sealed class OrderHistoryDetailsForm : Form
             RowCount = 4,
             ColumnCount = 1,
         };
-        root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        root.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        root.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
+        root.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
+        root.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+        root.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
         Controls.Add(root);
 
         var headerLabel = new Label
@@ -88,8 +89,8 @@ public sealed class OrderHistoryDetailsForm : Form
             itemsGrid.Rows.Add(
                 item.ProductName,
                 $"{item.Quantity}x",
-                $"${item.UnitPrice:0.00}",
-                $"${item.LineTotal:0.00}"
+                $"{item.UnitPrice.ToString("#,##0.00", CultureInfo.CurrentCulture)} PHP",
+                $"{item.LineTotal.ToString("#,##0.00", CultureInfo.CurrentCulture)} PHP"
             );
         }
         root.Controls.Add(itemsGrid, 0, 2);
@@ -108,7 +109,7 @@ public sealed class OrderHistoryDetailsForm : Form
 
         var totalLabel = new Label
         {
-            Text = $"Total: ${order.TotalAmount:0.00}",
+            Text = $"Total: {order.TotalAmount.ToString("#,##0.00", CultureInfo.CurrentCulture)} PHP",
             Dock = DockStyle.Fill,
             TextAlign = ContentAlignment.MiddleLeft,
             Font = new Font("Bahnschrift SemiCondensed", 11F, FontStyle.Bold),

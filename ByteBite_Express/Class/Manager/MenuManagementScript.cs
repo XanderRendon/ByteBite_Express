@@ -348,7 +348,7 @@ public class MenuManagementPanel: Panel {
 
         var image = new PictureBox {
             Dock = DockStyle.Fill,
-            SizeMode = PictureBoxSizeMode.StretchImage,
+            SizeMode = PictureBoxSizeMode.Zoom,
         };
         if (!string.IsNullOrWhiteSpace(item.ImagePath)) {
             string fullPath = Path.IsPathRooted(item.ImagePath)? item.ImagePath

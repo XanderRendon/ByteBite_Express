@@ -20,6 +20,7 @@ public class LeftTabManagerScript
         MainPanel = mainPanel;
         Debug.WriteLine(SubHeader.Name, " - Menu Management 1");
         AppState.SelectedManagerNavChanged += ChangePanelContent;
+        ChangePanelContent();
         for (int i = 0; i < managerButtons.Length; i++)
         {
             int categoryId = i + 1;
@@ -42,21 +43,16 @@ public class LeftTabManagerScript
         }
         else if (AppState.SelectedManagerNavValue == 2) {
             var panelSection = new OrderQueuePanel(MainWindow, MainPanel, SubHeader);
-            //panelSection.LoadProducts();
-            //DatabaseHelper.AddedItemToDatabase += panelSection.LoadProducts;
             MainPanel.Controls.Add(panelSection, 0, 1);
         }
         else if (AppState.SelectedManagerNavValue == 3) {
             var panelSection = new MenuManagementPanel(MainWindow, MainPanel, SubHeader);
             panelSection.LoadProducts();
-            //DatabaseHelper.AddedItemToDatabase += panelSection.LoadProducts; --------------------------------------------------
             MainPanel.Controls.Add(panelSection, 0, 1);
         }
         else if (AppState.SelectedManagerNavValue == 4)
         {
             var panelSection = new OrderHistoryPanel(MainWindow, MainPanel, SubHeader);
-            //panelSection.LoadOrders();
-            //DatabaseHelper.AddedOrderToDatabase += panelSection.LoadOrders;
             MainPanel.Controls.Add(panelSection, 0, 1);
         }
     }

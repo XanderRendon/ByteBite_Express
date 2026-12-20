@@ -3,6 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
 using ByteBite_Express.MySQLstatements;
 using MySql.Data.MySqlClient;
 
@@ -26,7 +28,6 @@ namespace ByteBite_Express
         {
             if (AppState.ActiveUserId <= 0)
                 throw new InvalidOperationException("No active manager account is logged in.");
-
             return AppState.ActiveUserId;
         }
 
@@ -34,10 +35,68 @@ namespace ByteBite_Express
         {
             cmd.Parameters.AddWithValue("@userId", userId);
         }
+        // ------------------ AUTHENTICATION ---------------------
+       
 
-        // ---------------- MODELS ----------------
+        public static string HashPasswordSha256(string plainPassword)
+        {
+            byte[] bytes = SHA256.HashData(Encoding.UTF8.GetBytes(plainPassword));
+            return Convert.ToHexString(bytes).ToLowerInvariant();
+        }
 
-        public sealed class CategoryRowData
+        public static int? AuthenticateManager(string email, string plainPassword)
+        {
+            string sql = SqlLoader.Load("Auth/AuthenticateManager.sql");
+            //string passwordHash = HashPasswordSha256(plainPassword);
+            using var conn = GetOpenConnection();
+            using var cmd = new MySqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@email", email.Trim());
+            cmd.Parameters.AddWithValue("@passwordHash", plainPassword);
+
+            object? result = cmd.ExecuteScalar();
+            if (result == null || result == DBNull.Value) return null;
+
+            int userId = Convert.ToInt32(result);
+            return userId > 0 ? userId : null;
+        }
+
+        public static (bool Success, int? UserId, string ErrorMessage) RegisterManagerAccount(
+            string storeName,
+            string email,
+            string plainPassword)
+        {
+            string cleanStoreName = storeName.Trim();
+            string cleanEmail = email.Trim();
+
+            string checkSql = SqlLoader.Load("Auth/CheckEmailExists.sql");
+            using var conn = GetOpenConnection();
+
+            using (var checkCmd = new MySqlCommand(checkSql, conn))
+            {
+                checkCmd.Parameters.AddWithValue("@email", cleanEmail);
+                long exists = Convert.ToInt64(checkCmd.ExecuteScalar() ?? 0L);
+                if (exists > 0)
+                    return (false, null, "An account with that email already exists.");
+            }
+
+            string insertSql = SqlLoader.Load("Auth/CreateManagerAccount.sql");
+            //string passwordHash = HashPasswordSha256(plainPassword);
+
+            using var insertCmd = new MySqlCommand(insertSql, conn);
+            insertCmd.Parameters.AddWithValue("@storeName", cleanStoreName);
+            insertCmd.Parameters.AddWithValue("@email", cleanEmail);
+            insertCmd.Parameters.AddWithValue("@passwordHash", plainPassword);
+
+            object? newId = insertCmd.ExecuteScalar();
+            if (newId == null || newId == DBNull.Value)
+                return (false, null, "Could not create account.");
+            int userId = Convert.ToInt32(newId);
+            return userId > 0 ? (true, userId, string.Empty): (false, null, "Could not create account.");
+    }
+
+    // ---------------- MODELS ----------------
+
+    public sealed class CategoryRowData
         {
             public int Id { get; set; }
             public string CategoryName { get; set; } = string.Empty;

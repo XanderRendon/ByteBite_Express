@@ -177,7 +177,7 @@ namespace ByteBite_Express
 
             _subtotalValue = new Label
             {
-                Text = "$0.00",
+                Text = "0.00 PHP",
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleRight,
                 Font = new Font("Bahnschrift SemiCondensed", 9.5F, FontStyle.Bold),
@@ -196,7 +196,7 @@ namespace ByteBite_Express
 
             _taxValue = new Label
             {
-                Text = "$0.00",
+                Text = "0.00 PHP",
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleRight,
                 Font = new Font("Bahnschrift SemiCondensed", 9.5F, FontStyle.Bold),
@@ -215,7 +215,7 @@ namespace ByteBite_Express
 
             _totalValue = new Label
             {
-                Text = "$0.00",
+                Text = "0.00 PHP",
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleRight,
                 Font = new Font("Bahnschrift SemiCondensed", 12F, FontStyle.Bold),
@@ -324,10 +324,9 @@ namespace ByteBite_Express
                 double tax = subtotal * AppState.TaxRateValue;
                 double grandTotal = subtotal + tax;
 
-                _subtotalValue.Text = $"${subtotal:0.00}";
-                _taxValue.Text = $"${tax:0.00}";
-                _totalValue.Text = $"${grandTotal:0.00}";
-
+                _subtotalValue.Text = $"{subtotal.ToString("#,##0.00", CultureInfo.CurrentCulture)} PHP";
+                _taxValue.Text = $"{tax.ToString("#,##0.00", CultureInfo.CurrentCulture)} PHP";
+                _totalValue.Text = $"{grandTotal.ToString("#,##0.00", CultureInfo.CurrentCulture)} PHP";
                 CustomFunction.UpdateRowWidths(_itemsList);
             }
             finally

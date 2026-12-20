@@ -1,5 +1,5 @@
 ﻿public static class AppState {
-    public static int ActiveUserId { get; set; } = 1;
+    public static int ActiveUserId { get; set; } = 0;
     public static string ActiveUserEmail { get; set; } = string.Empty;
     public static bool IsLoggedIn => ActiveUserId > 0;
     private static double _taxtRateValue = 0.08;
@@ -58,6 +58,9 @@
     }
     public static bool IsSameSelection(int itemId) {
         return SelectedItem == itemId;
+    }
+    public static int getSelectedItem() {
+        return SelectedItem;
     }
 
     // Cart Management ----------------------------------------------------------------------

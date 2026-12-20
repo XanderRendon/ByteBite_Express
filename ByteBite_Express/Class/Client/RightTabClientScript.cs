@@ -118,20 +118,61 @@ public class RightTabClientScript
         {
             string note = customerCommentTextBox.Texts;
             var items = new List<(int ProductId, int Quantity)>();
+            var previewLines = new List<(string Name, int Quantity, double LineTotal)>();
+
+            var productsById = DatabaseHelper.FetchProducts().ToDictionary(p => p.Id);
+            double subTotal = 0.0;
+
             foreach (int[] entry in cartSnapshot)
             {
-                if (entry != null && entry.Length >= 2)
+                if (entry != null && entry.Length >= 2 && entry[1] > 0)
                 {
-                    items.Add((entry[0], entry[1]));
+                    int prodId = entry[0];
+                    int qty = entry[1];
+                    items.Add((prodId, qty));
+
+                    if (productsById.TryGetValue(prodId, out ProductRowData? product))
+                    {
+                        double lineTotal = (double)product.Price * qty;
+                        subTotal += lineTotal;
+                        previewLines.Add((product.ProductName, qty, lineTotal));
+                    }
+                    else
+                    {
+                        previewLines.Add(($"Item #{prodId}", qty, 0.0));
+                    }
                 }
             }
 
+            if (items.Count == 0)
+            {
+                MessageBox.Show("Your cart is empty.", "Cart Empty",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            double tax = subTotal * AppState.TaxRateValue;
+            double grandTotal = subTotal + tax;
             string orderNumber = $"ORD-{DateTime.Now:HHmmss}-{Random.Shared.Next(10, 99)}";
+
+            using var confirmModal = new OrderConfirmModal(
+                orderNumber,
+                previewLines,
+                subTotal,
+                tax,
+                grandTotal,
+                note);
+
+            if (confirmModal.ShowDialog(mainWindow.FindForm()) != DialogResult.OK)
+            {
+                return;
+            }
+
             string placedOrderNumber = DatabaseHelper.SubmitOrderToQueue(orderNumber, note, items);
 
             AppState.ClearCart();
             customerCommentTextBox.Texts = "";
-            MessageBox.Show($"Order {placedOrderNumber} sent to queue!", "Order Placed",
+            MessageBox.Show($"Order {placedOrderNumber} sent to queue! Please pay at the counter.", "Order Placed",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (Exception ex)

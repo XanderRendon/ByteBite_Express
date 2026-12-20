@@ -17,6 +17,8 @@ namespace ByteBite_Express
             leftTabClientScript.Run(FlowPanelButton);
             rightTabClientScript.Run(this, OrderListTable, TotalPriceLabel, TotalPriceValue, PlaceOrderBtn, ModifyOrderBtn,
                 CustomerCommentBox, TaxRateLabel, TaxtRateValue, SubtotalValue);
+            AppState.SetSelectedItem(40);
+            Debug.WriteLine(AppState.getSelectedItem(), " - Form1.cs");
         }
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
@@ -29,11 +31,8 @@ namespace ByteBite_Express
         }
         private void OpenSecretManagerShortcut()
         {
-            using var loginModal = new ManagerLoginModal();
-            if (loginModal.ShowDialog(this) == DialogResult.OK)
-            {
-                Program.ShowManagerWindow();
-            }
+            Program.ShowManagerWindow();
+            AppState.SetSelectedItem(0);
         }
 
 
