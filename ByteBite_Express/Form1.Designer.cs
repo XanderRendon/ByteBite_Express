@@ -496,9 +496,9 @@ namespace ByteBite_Express
             label2.ImageAlign = ContentAlignment.MiddleLeft;
             label2.Location = new Point(404, 13);
             label2.Name = "label2";
-            label2.Size = new Size(187, 39);
+            label2.Size = new Size(242, 39);
             label2.TabIndex = 1;
-            label2.Text = "CounterFlow";
+            label2.Text = "ByteBite Express";
             label2.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // logo

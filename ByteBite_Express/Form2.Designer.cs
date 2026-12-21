@@ -104,9 +104,9 @@ namespace ByteBite_Express
             label1.ForeColor = Color.FromArgb(100, 36, 29);
             label1.Location = new Point(400, 16);
             label1.Name = "label1";
-            label1.Size = new Size(187, 50);
+            label1.Size = new Size(242, 50);
             label1.TabIndex = 1;
-            label1.Text = "CounterFlow";
+            label1.Text = "ByteBite Express";
             label1.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // leftTab
